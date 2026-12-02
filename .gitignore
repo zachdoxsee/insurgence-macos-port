@@ -1,0 +1,16 @@
+# This folder is a full game install; the repository only tracks the port's
+# own files. Game data, assets, binaries, saves and the extracted scripts
+# (scripts_src/, regenerated from the game + patches/scripts.patch) stay local.
+/*
+!/.gitignore
+!/README.md
+!/PORT_NOTES.md
+!/mkxp.json
+!/patches/
+!/port_tools/
+!/scripts/
+
+# Generated / local output
+/port_tools/last_run.log
+/port_tools/event_scripts.txt
+.DS_Store

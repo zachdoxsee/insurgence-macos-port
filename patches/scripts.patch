@@ -1,0 +1,2649 @@
+diff -ruN a/scripts_src/021_Scene_Map.rb b/scripts_src/021_Scene_Map.rb
+--- a/scripts_src/021_Scene_Map.rb	2026-12-02 18:47:06
++++ b/scripts_src/021_Scene_Map.rb	2026-12-02 18:47:06
+@@ -199,7 +199,7 @@
+        $game_map.map_id==431 || $game_map.map_id==491 || $game_map.map_id==771 || 
+        $game_map.map_id==772 || $game_map.map_id==773 || $game_map.map_id==774
+       Kernel.pbMessage("An electromagnetic pulse prevents use of the DexNav!")
+-    elsif $Trainer.pokegear && !$game_system.hm7 && !pbMapInterpreterRunning? && !$game_system.menu_disabled #&& !$DEBUG
++    elsif $Trainer && $Trainer.pokegear && !$game_system.hm7 && !pbMapInterpreterRunning? && !$game_system.menu_disabled #&& !$DEBUG # PORT/BUGFIX: no $Trainer yet during the intro (original game crashed on D there too)
+       $game_temp.dexnav_calling = true #TEMPDEXNAV should be menu
+       #      $game_temp.menu_beep = true
+     end
+@@ -335,7 +335,7 @@
+     $game_switches[524]=true
+   end
+   ## ALPHA
+-  if File::exists?(".boob.txt")
++  if File::exist?(".boob.txt")
+     File.delete(".boob.txt")
+   end
+   $game_switches[170] = false
+@@ -779,44 +779,44 @@
+   $game_switches[368]=false
+   $PokemonGlobal.runningShoes=true
+ begin
+-  if !File::exists?("Graphics/Titles/reached1.txt") && $game_switches[53]
++  if !File::exist?("Graphics/Titles/reached1.txt") && $game_switches[53]
+     File.new "Graphics/Titles/reached1.txt","w"
+     
+   end
+-  if !File::exists?("Graphics/Titles/reached2.txt") && $game_switches[57]
++  if !File::exist?("Graphics/Titles/reached2.txt") && $game_switches[57]
+     File.new "Graphics/Titles/reached2.txt","w"
+   end
+-  if !File::exists?("Graphics/Titles/reached3.txt") && $game_switches[74]
++  if !File::exist?("Graphics/Titles/reached3.txt") && $game_switches[74]
+     File.new "Graphics/Titles/reached3.txt","w"
+   end
+-  if !File::exists?("Graphics/Titles/reached4.txt") && $game_switches[70]
++  if !File::exist?("Graphics/Titles/reached4.txt") && $game_switches[70]
+     File.new "Graphics/Titles/reached4.txt","w"
+   end
+-  if !File::exists?("Graphics/Titles/reached5.txt") && $game_switches[61]
++  if !File::exist?("Graphics/Titles/reached5.txt") && $game_switches[61]
+     File.new "Graphics/Titles/reached5.txt","w"
+   end
+-if !File::exists?("Graphics/Titles/reached6.txt") && $game_switches[133]
++if !File::exist?("Graphics/Titles/reached6.txt") && $game_switches[133]
+     File.new "Graphics/Titles/reached6.txt","w"
+   end
+-  if !File::exists?("Graphics/Titles/reached7.txt") && $game_switches[158]
++  if !File::exist?("Graphics/Titles/reached7.txt") && $game_switches[158]
+     File.new "Graphics/Titles/reached7.txt","w"
+   end
+-  if !File::exists?("Graphics/Titles/reached8.txt") && $game_switches[142]
++  if !File::exist?("Graphics/Titles/reached8.txt") && $game_switches[142]
+     File.new "Graphics/Titles/reached8.txt","w"
+   end
+-  if !File::exists?("Graphics/Titles/reached9.txt") && $game_switches[146]
++  if !File::exist?("Graphics/Titles/reached9.txt") && $game_switches[146]
+     File.new "Graphics/Titles/reached9.txt","w"
+   end
+-  if !File::exists?("Graphics/Titles/reached10.txt") && $game_switches[152]
++  if !File::exist?("Graphics/Titles/reached10.txt") && $game_switches[152]
+     File.new "Graphics/Titles/reached10.txt","w"
+   end
+-if !File::exists?("Graphics/Titles/reached11.txt") && $game_switches[437]
++if !File::exist?("Graphics/Titles/reached11.txt") && $game_switches[437]
+     File.new "Graphics/Titles/reached11.txt","w"
+   end
+-  if !File::exists?("Graphics/Titles/reached12.txt") && $game_switches[441]
++  if !File::exist?("Graphics/Titles/reached12.txt") && $game_switches[441]
+     File.new "Graphics/Titles/reached12.txt","w"
+   end
+-  if !File::exists?("Graphics/Titles/reached13.txt") && $game_switches[11]
++  if !File::exist?("Graphics/Titles/reached13.txt") && $game_switches[11]
+     File.new "Graphics/Titles/reached13.txt","w"
+   end
+ rescue
+@@ -1016,11 +1016,11 @@
+   #     end
+   #   end
+   # end
+-  if $game_switches[170] && !File::exists?(".boob.txt")
++  if $game_switches[170] && !File::exist?(".boob.txt")
+     File.new ".boob.txt","w"
+   end
+   if $game_switches[307] 
+-    File.new "Graphics/Icons/icon10b.txt","w" if !File::exists?("Graphics/Icons/icon10b.txt")
++    File.new "Graphics/Icons/icon10b.txt","w" if !File::exist?("Graphics/Icons/icon10b.txt")
+     $has_hacked=true
+   end
+   if $game_switches[356] || $game_variables[7]==0
+@@ -1050,7 +1050,7 @@
+   shouldUseHeartSwap=false
+   shouldUseHyperspaceHole=false
+   shouldUseTesseract=false
+-  if File::exists?("Graphics/Icons/icon10b.txt")
++  if File::exist?("Graphics/Icons/icon10b.txt")
+     $game_switches[307]=true
+     $has_hacked=true
+   end
+@@ -1058,7 +1058,7 @@
+     $game_switches[427]=true if $game_map.map_id != 181
+   end
+   if $has_hacked
+-    File.new "Graphics/Icons/icon10b.txt","w" if !File::exists?("Graphics/Icons/icon10b.txt")
++    File.new "Graphics/Icons/icon10b.txt","w" if !File::exist?("Graphics/Icons/icon10b.txt")
+     $game_switches[307]=true
+   end
+   #PokemonTemp.dependentEvents.check_sprite_follow
+diff -ruN a/scripts_src/024_Scene_Movie.rb b/scripts_src/024_Scene_Movie.rb
+--- a/scripts_src/024_Scene_Movie.rb	2026-12-02 18:47:06
++++ b/scripts_src/024_Scene_Movie.rb	2026-12-02 18:47:06
+@@ -40,7 +40,7 @@
+       Input.update
+       movie.call("status FILE mode",status,255,0)
+       true_status = status.unpack("aaaa")
+-      if true_status.to_s != "play"
++      if true_status.join != "play" # PORT: 1.8 Array#to_s was join
+         break
+       end
+       if Input.trigger?(Input::B)
+diff -ruN a/scripts_src/032_Sockets.rb b/scripts_src/032_Sockets.rb
+--- a/scripts_src/032_Sockets.rb	2026-12-02 18:47:06
++++ b/scripts_src/032_Sockets.rb	2026-12-02 18:47:06
+@@ -409,7 +409,7 @@
+       SocketError.check if retval == -1
+       # Note: Return value may not equal requested length
+       remainLen-=retval
+-      retString+=buf[0,retval]
++      retString+=buf.byteslice(0,retval) # PORT: byte count
+     end
+     return retString
+   end
+@@ -417,7 +417,7 @@
+   # * Sends data to a host.
+   #--------------------------------------------------------------------------  
+   def send(data, flags = 0)
+-    if (ret = Winsock.send(@fd, data, data.size, flags)) == -1
++    if (ret = Winsock.send(@fd, data, data.bytesize, flags)) == -1 # PORT: byte count
+       SocketError.check
+       end
+     ret
+@@ -550,10 +550,10 @@
+     path=$2
+     path="/" if path.length==0
+     body = postdata.map {|key, value|
+-       keyString=key.to_s
+-       valueString=value.to_s
+-       keyString.gsub!(/[^a-zA-Z0-9_\.\-]/n) {|s| sprintf('%%%02x', s[0]) }
+-       valueString.gsub!(/[^a-zA-Z0-9_\.\-]/n) {|s| sprintf('%%%02x', s[0]) }
++       keyString=key.to_s.b # PORT: byte-wise URL encoding, as in 1.8
++       valueString=value.to_s.b
++       keyString.gsub!(/[^a-zA-Z0-9_\.\-]/n) {|s| sprintf('%%%02x', s.getbyte(0)) }
++       valueString.gsub!(/[^a-zA-Z0-9_\.\-]/n) {|s| sprintf('%%%02x', s.getbyte(0)) }
+        next "#{keyString}=#{valueString}"
+     }.join('&')
+     request="POST #{path} HTTP/1.1\nUser-Agent: #{userAgent}\nPragma: no-cache\nHost: #{host}\nProxy-Connection: Close\n"
+diff -ruN a/scripts_src/037_SpriteResizer.rb b/scripts_src/037_SpriteResizer.rb
+--- a/scripts_src/037_SpriteResizer.rb	2026-12-02 18:47:06
++++ b/scripts_src/037_SpriteResizer.rb	2026-12-02 18:47:06
+@@ -87,30 +87,10 @@
+   @@deletefailed=false
+ 
+   def self.snap_to_bitmap
+-    tempPath=ENV["TEMP"]+"\\tempscreen.bmp"
+-    if safeExists?(tempPath) && @@deletefailed
+-      begin
+-        File.delete(tempPath)
+-        @@deletefailed=false
+-        rescue Errno::EACCES
+-        @@deletefailed=true
+-        return nil
+-      end
+-    end
+-    if safeExists?("./rubyscreen.dll")
+-      takescreen=Win32API.new("rubyscreen.dll","TakeScreenshot","p","i")
+-      takescreen.call(tempPath)
+-    end
+-    bm=nil
+-    if safeExists?(tempPath)
+-      bm=Bitmap.new(tempPath)
+-      begin
+-        File.delete(tempPath)
+-        @@deletefailed=false
+-        rescue Errno::EACCES
+-        @@deletefailed=true
+-      end
+-    end
++    # PORT: rubyscreen.dll (window grab via a temp .bmp) can't load under mkxp-z;
++    # take the same image with mkxp-z instead (see insurgence_port.rb). The
++    # post-processing below is unchanged.
++    bm=Graphics.insurgence_window_snapshot
+     if bm && bm.get_pixel(0,0).alpha==0
+       bm.asOpaque
+     end
+@@ -635,7 +615,7 @@
+     data=getData
+     j=3
+     for i in 0...width*height
+-      data[j]=0xFF
++      data.setbyte(j,0xFF) # PORT: 1.8 str[i]=int set a byte
+       j+=4
+     end
+     setData(data)
+diff -ruN a/scripts_src/044_PBIntl.rb b/scripts_src/044_PBIntl.rb
+--- a/scripts_src/044_PBIntl.rb	2026-12-02 18:47:06
++++ b/scripts_src/044_PBIntl.rb	2026-12-02 18:47:06
+@@ -129,7 +129,7 @@
+   sectionname=nil
+   lastsection=[]
+   file.each_line {|line|
+-     if lineno==1&&line[0]==0xEF&&line[1]==0xBB&&line[2]==0xBF
++     if lineno==1&&line.getbyte(0)==0xEF&&line.getbyte(1)==0xBB&&line.getbyte(2)==0xBF
+        line=line[3,line.length-3]
+      end
+      if !line[/^\#/] && !line[/^\s*$/]
+@@ -659,7 +659,7 @@
+     rescue
+     string=arg[0]
+   end
+-  string=string.clone
++  string=string.dup # PORT: clone keeps the frozen flag (nil.to_s etc. are frozen in Ruby 3)
+   for i in 1...arg.length
+     string.gsub!(/\{#{i}\}/,"#{arg[i]}")
+   end
+@@ -689,7 +689,7 @@
+     rescue
+     string=arg[0]
+   end
+-  string=string.clone
++  string=string.dup # PORT: clone keeps the frozen flag (nil.to_s etc. are frozen in Ruby 3)
+   for i in 1...arg.length
+     string.gsub!(/\{#{i}\:([^\}]+?)\}/){|m|
+        next sprintf("%"+$1,arg[i])
+@@ -706,7 +706,7 @@
+ 
+ def _MAPINTL(mapid,*arg)
+   string=MessageTypes.getFromMapHash(mapid,arg[0])
+-  string=string.clone
++  string=string.dup # PORT: clone keeps the frozen flag (nil.to_s etc. are frozen in Ruby 3)
+   for i in 1...arg.length
+     string.gsub!(/\{#{i}\}/,"#{arg[i]}")
+ 
+@@ -731,7 +731,7 @@
+ 
+ def _MAPISPRINTF(mapid,*arg)
+   string=MessageTypes.getFromMapHash(mapid,arg[0])
+-  string=string.clone
++  string=string.dup # PORT: clone keeps the frozen flag (nil.to_s etc. are frozen in Ruby 3)
+   for i in 1...arg.length
+ 
+     string.gsub!(/\{#{i}\:([^\}]+?)\}/){|m|
+diff -ruN a/scripts_src/058_DrawText.rb b/scripts_src/058_DrawText.rb
+--- a/scripts_src/058_DrawText.rb	2026-12-02 18:47:06
++++ b/scripts_src/058_DrawText.rb	2026-12-02 18:47:06
+@@ -397,7 +397,7 @@
+     rightSearch=0
+     # Search left for a space
+     i=half; while i>=0
+-      if realtext[i,1][/\s/]||isWaitChar(realtext[i])
++      if realtext[i,1][/\s/]||isWaitChar(realtext.getbyte(i))
+         # found a space
+         break
+       end
+@@ -406,7 +406,7 @@
+     end
+     # Search right for a space
+     i=half; while i<realtext.length
+-      if realtext[i,1][/\s/]||isWaitChar(realtext[i])
++      if realtext[i,1][/\s/]||isWaitChar(realtext.getbyte(i))
+         # found a space
+         break
+       end
+diff -ruN a/scripts_src/059_SpriteWindow.rb b/scripts_src/059_SpriteWindow.rb
+--- a/scripts_src/059_SpriteWindow.rb	2026-12-02 18:47:06
++++ b/scripts_src/059_SpriteWindow.rb	2026-12-02 18:47:06
+@@ -193,7 +193,9 @@
+ 
+ module GifLibrary
+   @@loadlib=Win32API.new("Kernel32.dll","LoadLibrary",'p','')
+-  if safeExists?("gif.dll")
++  # PORT: gif.dll is a 32-bit Windows DLL and can't load under mkxp-z on macOS.
++  # Without it, GIFs load through mkxp-z's Bitmap (first frame only).
++  if safeExists?("gif.dll") && System.is_windows?
+     PngDll=@@loadlib.call("gif.dll")
+     GifToPngFiles=Win32API.new("gif.dll","GifToPngFiles",'pp','l')
+     GifToPngFilesInMemory=Win32API.new("gif.dll","GifToPngFilesInMemory",'plp','l')
+@@ -369,7 +371,7 @@
+       when 3; return data # REG_BINARY
+       when 4; return data.unpack("V")[0] # REG_DWORD
+       when 5; return data.unpack("V")[0] # REG_DWORD_BIG_ENDIAN
+-      when 11; qw=data.unpack("VV"); return (data[1]<<32|data[0]) # REG_QWORD
++      when 11; qw=data.unpack("VV"); return (data.getbyte(1)<<32|data.getbyte(0)) # REG_QWORD (PORT: 1.8 data[i] was a byte)
+       else; raise "Type #{type} not supported."
+     end
+   end
+@@ -781,7 +783,7 @@
+       bitmap=nil
+     end
+     if !bitmap || (bitmap.width==32 && bitmap.height==32)
+-      if !file || file.length<1 || file[file.length-1]!=0x2F
++      if !file || file.length<1 || file.getbyte(file.bytesize-1)!=0x2F # PORT: 1.8 String#[] returned a byte
+         if (filestring=pbGetFileChar(file))
+           filestrName=file
+         elsif (filestring=pbGetFileChar(file+".gif"))
+@@ -795,7 +797,7 @@
+         end
+       end
+     end
+-    if bitmap && filestring && filestring[0]==0x47 &&
++    if bitmap && filestring && filestring.getbyte(0)==0x47 &&
+        bitmap.width==32 && bitmap.height==32
+       #File.open("debug.txt","ab"){|f| f.puts("rejecting bitmap") }
+       bitmap.dispose
+@@ -812,7 +814,7 @@
+       tmpBase=File.basename(file)+"_tmp_"
+       filestring=pbGetFileString(filestrName) if filestring
+       Dir.chdir(ENV["TEMP"]){ # navigate to temp folder since game might be on a CD-ROM
+-         if filestring && filestring[0]==0x47 && GifLibrary::PngDll
++         if filestring && filestring.getbyte(0)==0x47 && GifLibrary::PngDll
+            result=GifLibrary::GifToPngFilesInMemory.call(filestring,
+               filestring.length,tmpBase)
+          else
+@@ -2010,7 +2012,9 @@
+   end
+ 
+   def initialize( str )
+-    @string = str
++    # PORT: positions are byte offsets (Ruby 1.8 strings were bytes); keep the
++    # buffer binary so [] / size / index work on bytes. No copy for binary data.
++    @string = (str.respond_to?(:b) && str.encoding != Encoding::ASCII_8BIT) ? str.b : str
+     @pos = 0
+     @closed = false
+     @lineno = 0
+@@ -2065,7 +2069,7 @@
+   def each( &block )
+     raise IOError, 'closed stream' if @closed
+     begin
+-      @string.each(&block)
++      @string.each_line(&block) # PORT: String#each (1.8) is each_line
+     ensure
+       @pos = 0
+     end
+@@ -2088,7 +2092,7 @@
+ 
+   def getc
+     raise IOError, 'closed stream' if @closed
+-    ch = @string[@pos]
++    ch = @string.getbyte(@pos) # PORT: 1.8 String#[] returned the byte as an Integer
+     @pos += 1
+     @pos += 1 if @pos == @string.size
+     ch
+@@ -2111,6 +2115,7 @@
+   def read_all; read(); end
+ 
+   alias sysread read
++  alias getbyte getc # PORT: Ruby 1.9+ Marshal reads IO-like sources via getbyte (1.8 used getc)
+ end
+ 
+ 
+diff -ruN a/scripts_src/062_AudioUtilities.rb b/scripts_src/062_AudioUtilities.rb
+--- a/scripts_src/062_AudioUtilities.rb	2026-12-02 18:47:06
++++ b/scripts_src/062_AudioUtilities.rb	2026-12-02 18:47:06
+@@ -88,7 +88,7 @@
+   waveOutSetVolume=Win32API.new("winmm.dll","waveOutSetVolume","ll","l")
+   waveOutClose=Win32API.new("winmm.dll","waveOutClose","l","l")
+   waveOutGetNumDevs=Win32API.new("winmm.dll","waveOutGetNumDevs","","l")
+-  getStringAddress=proc {|obj|
++  getStringAddress=lambda {|obj|
+      return 0 if !obj
+      buffer=" "*4
+      rtlMoveMemory_pi = Win32API.new('kernel32', 'RtlMoveMemory', 'pii', 'i')
+@@ -96,7 +96,7 @@
+      rtlMoveMemory_pi.call(buffer,stringPointer,4)
+      return buffer.unpack("L")[0]
+   }
+-  saveToTemp=proc {|samples,freq|
++  saveToTemp=lambda {|samples,freq|
+      chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+      for i in 1...1000
+        name=""; 8.times { name+=chars[rand(chars.length),1] }
+@@ -108,7 +108,7 @@
+      end
+      return nil
+   }
+-  playThenDelete=proc {|path,volume,length,async|
++  playThenDelete=lambda {|path,volume,length,async|
+      return if !path || !safeExists?(path)
+      thread=Thread.new {
+         Thread.stop
+@@ -257,11 +257,11 @@
+ class WaveData
+   def initialize(samplesPerSec,samples)
+     @freq=samplesPerSec
+-    @samples=samples.is_a?(String) ? samples.clone : samples.pack("C*")
++    @samples=samples.is_a?(String) ? samples.b : samples.pack("C*") # PORT: byte buffer (.b copies, like clone)
+   end
+ 
+   def setSamples(samples)
+-    @samples=samples.is_a?(String) ? samples.clone : samples
++    @samples=samples.is_a?(String) ? samples.b : samples # PORT: byte buffer (.b copies, like clone)
+   end
+ 
+   def self._load(string)
+@@ -281,7 +281,7 @@
+     count=0
+     volume=0
+     while i<@samples.length
+-      vol=(@samples[i]-128).abs
++      vol=(@samples.getbyte(i)-128).abs
+       vol=127 if vol>127
+       if vol>=16
+         volume+=vol
+@@ -607,7 +607,7 @@
+     @freqIterator=SoundEnvelopeIterator.new(@freqEnvelope)
+     @timbreIterator=SoundEnvelopeIterator.new(@timbreEnvelope)
+     @sampleCount=@duration*SAMPLEFREQ/1000
+-    @samples=" "*@sampleCount
++    @samples=(" "*@sampleCount).b # PORT: byte buffer
+     @exactSamplesPerPass=@freq==0 ? 1.0 : [SAMPLEFREQ.to_f/@freq,1].max
+     @step=1.0/@exactSamplesPerPass
+     @exactCounter=0
+@@ -637,14 +637,14 @@
+         @timbre=@timbreIterator.getValue(fframe)
+       end
+       if @freq==0 || vol==0
+-        @samples[@i]=0x80
++        @samples.setbyte(@i,0x80)
+       else
+         sample=@proc.call(@exactCounter,@timbre)
+-        @samples[@i]=0x80+(vol*sample).round
++        @samples.setbyte(@i,0x80+(vol*sample).round)
+       end
+     else # noise
+       v=vol.abs.to_i*2
+-      @samples[@i]=0x80+(rand(v).to_i-(v/2))
++      @samples.setbyte(@i,0x80+(rand(v).to_i-(v/2)))
+     end
+     @i+=1
+     @exactCounter+=@step
+@@ -653,8 +653,8 @@
+   
+   def mixSamples(other)
+     for i in 0...other.sampleCount
+-      newSamp=((@samples[i]-0x80)+(other.samples[i]-0x80))/2+0x80
+-      @samples[i]=newSamp
++      newSamp=((@samples.getbyte(i)-0x80)+(other.samples.getbyte(i)-0x80))/2+0x80
++      @samples.setbyte(i,newSamp)
+     end
+   end
+ 
+@@ -915,19 +915,19 @@
+ 
+ def toneUS(toneType,duration,volume=95)
+   case toneType
+-    when 0: # dialtone
++    when 0 then # dialtone
+       Audio.doubleSine(duration,350,440,volume)
+-    when 1: # busy
++    when 1 then # busy
+       Audio.doubleSine(duration,
+          SoundEnvelope.blink(480,500,500,duration),
+          SoundEnvelope.blink(620,500,500,duration),
+          volume,volume)
+-    when 2: # ringback
++    when 2 then # ringback
+       Audio.doubleSine(duration,
+          SoundEnvelope.blink(480,2000,4000,duration),
+          SoundEnvelope.blink(440,2000,4000,duration),
+          volume,volume)
+-    when 3: # callfailed
++    when 3 then # callfailed
+       Audio.doubleSine(duration,
+          SoundEnvelope.blink(480,300,200,duration),
+          SoundEnvelope.blink(620,300,200,duration),
+@@ -937,37 +937,37 @@
+ 
+ def toneDE(toneType,duration,volume=95)
+   case toneType
+-    when 0: # dialtone
++    when 0 then # dialtone
+       Audio.sine(duration,425,volume)
+-    when 1: # busy
++    when 1 then # busy
+       Audio.sine(duration,SoundEnvelope.blink(425,480,480,duration),volume)
+-    when 2: # ringback
++    when 2 then # ringback
+       Audio.sine(duration,SoundEnvelope.blink(425,1000,4000,duration),volume)
+-    when 3: # callfailed
++    when 3 then # callfailed
+       Audio.sine(duration,SoundEnvelope.blink(425,240,240,duration),volume)
+   end
+ end
+ 
+ def toneFR(toneType,duration,volume=95)
+   case toneType
+-    when 0:
++    when 0 then
+       Audio.sine(duration,440,volume)
+-    when 1:
++    when 1 then
+       Audio.sine(duration,SoundEnvelope.blink(440,500,500,duration),volume)
+-    when 2:
++    when 2 then
+       Audio.sine(duration,SoundEnvelope.blink(440,1500,3500,duration),volume)
+-    when 3:
++    when 3 then
+       Audio.sine(duration,SoundEnvelope.blink(440,250,250,duration),volume)
+   end
+ end
+ 
+ def toneIsrael(toneType,duration,volume=95)
+   case toneType
+-    when 0:
++    when 0 then
+       Audio.sine(duration,400,volume)
+-    when 1:
++    when 1 then
+       Audio.sine(duration,SoundEnvelope.blink(400,500,500,duration),volume)
+-    when 2:
++    when 2 then
+       Audio.sine(duration,SoundEnvelope.blink(400,1000,3000,duration),volume)
+     when 3
+       Audio.sine(duration,SoundEnvelope.blink(400,250,250,duration),volume)
+@@ -976,29 +976,29 @@
+ 
+ def toneNL(toneType,duration,volume=95)
+   case toneType
+-    when 0:
++    when 0 then
+       Audio.sine(duration,425,volume)
+-    when 1:
++    when 1 then
+       Audio.sine(duration,SoundEnvelope.blink(425,500,500,duration),volume)
+-    when 2:
++    when 2 then
+       Audio.sine(duration,SoundEnvelope.blink(425,1000,4000,duration),volume)
+-    when 3:
++    when 3 then
+       Audio.sine(duration,SoundEnvelope.blink(425,250,250,duration),volume)
+   end
+ end
+ 
+ def toneGB(toneType,duration,volume=95)
+   case toneType
+-    when 0:
++    when 0 then
+       Audio.sine(duration,350,440,volume)
+-    when 1:
++    when 1 then
+       Audio.sine(duration,SoundEnvelope.blink(400,375,375,duration),volume)
+-    when 2:
++    when 2 then
+       Audio.doubleSine(duration,
+          SoundEnvelope.new.addValueChanges(400,400,0,200,400,400,0,2000).repeat(duration),
+          SoundEnvelope.new.addValueChanges(450,400,0,200,450,400,0,2000).repeat(duration),
+          volume,volume)
+-    when 3:
++    when 3 then
+       Audio.sine(duration,
+          SoundEnvelope.new.addValueChanges(400,400,0,350,400,225,0,525).repeat(duration),
+          volume)
+@@ -1015,9 +1015,9 @@
+   return nil if dw!=0x5367674F
+   header=file.read(22)
+   bodysize=0
+-  hdrbodysize=(file.read(1)[0] rescue 0)
++  hdrbodysize=(file.read(1).getbyte(0) rescue 0)
+   hdrbodysize.times do
+-    bodysize+=(file.read(1)[0] rescue 0)
++    bodysize+=(file.read(1).getbyte(0) rescue 0)
+   end
+   ret=[header,file.pos,bodysize,file.pos+bodysize]
+   return ret
+@@ -1062,7 +1062,7 @@
+     if serial!=curserial
+       curserial=serial
+       file.pos=page[1]
+-      packtype=(file.read(1)[0] rescue 0)
++      packtype=(file.read(1).getbyte(0) rescue 0)
+       string=file.read(6)
+       if string!="vorbis"
+         return -1
+@@ -1075,7 +1075,7 @@
+       if version!=0
+         return -1
+       end
+-      channels=(file.read(1)[0] rescue 0)
++      channels=(file.read(1).getbyte(0) rescue 0)
+       rates[i]=fgetdw.call(file)
+     end
+     pcmlengths[i]=frameno
+@@ -1151,20 +1151,20 @@
+        rstr=""
+        ateof=false
+        while !file.eof?
+-         if (file.read(1)[0] rescue 0)==0xFF
++         if (file.read(1).getbyte(0) rescue 0)==0xFF
+            begin; rstr=file.read(3); break; rescue; ateof=true; break; end
+          end
+        end
+        break if ateof || !rstr || rstr.length!=3
+-       if rstr[0]==0xFB
+-         t=rstr[1]>>4
++       if rstr.getbyte(0)==0xFB
++         t=rstr.getbyte(1)>>4
+          next if t==0 || t==15
+          freqs=[44100,22050,11025,48000]
+          bitrates=[32,40,48,56,64,80,96,112,128,160,192,224,256,320]
+          bitrate=bitrates[t]
+-         t=(rstr[1]>>2)&3
++         t=(rstr.getbyte(1)>>2)&3
+          freq=freqs[t]
+-         t=(rstr[1]>>1)&1
++         t=(rstr.getbyte(1)>>1)&1
+          filesize=FileTest.size(filename)
+          bitrate=bitrates[1] if !bitrate
+          freq=freqs[1] if !freq
+diff -ruN a/scripts_src/063_Scene_Intro.rb b/scripts_src/063_Scene_Intro.rb
+--- a/scripts_src/063_Scene_Intro.rb	2026-12-02 18:47:06
++++ b/scripts_src/063_Scene_Intro.rb	2026-12-02 18:47:06
+@@ -53,7 +53,7 @@
+     @pokemoncry=Kernel.getPlaceInGame[2]
+     @Animation = 1
+   #  for i in 1..57
+-#  if File.exists?("Graphics/Titles/splash"+@gameloc.to_s+"/splash-"+@Animation.to_s+".png")
++#  if File.exist?("Graphics/Titles/splash"+@gameloc.to_s+"/splash-"+@Animation.to_s+".png")
+ #  end
+     @pic.name="Graphics/Titles/splash"+@gameloc.to_s+"/splash-"+@Animation.to_s+" (dragged).png"
+ 
+diff -ruN a/scripts_src/068_PokeBattle_ActualScene.rb b/scripts_src/068_PokeBattle_ActualScene.rb
+--- a/scripts_src/068_PokeBattle_ActualScene.rb	2026-12-02 18:47:06
++++ b/scripts_src/068_PokeBattle_ActualScene.rb	2026-12-02 18:47:06
+@@ -189,13 +189,13 @@
+   def update
+     @msgbox.update
+     @window.update
+-    if $game_switches[170] && !File::exists?(".boob.txt")
++    if $game_switches[170] && !File::exist?(".boob.txt")
+       File.new ".boob.txt","w"
+     end
+-    if !$game_switches[170] && File::exists?(".boob.txt")
++    if !$game_switches[170] && File::exist?(".boob.txt")
+       $game_switches[170]=true
+     end
+-    if $game_switches[170] || File::exists?(".boob.txt")
++    if $game_switches[170] || File::exist?(".boob.txt")
+     Kernel.pbMessage("")
+   end
+   
+diff -ruN a/scripts_src/084_PokemonMessages.rb b/scripts_src/084_PokemonMessages.rb
+--- a/scripts_src/084_PokemonMessages.rb	2026-12-02 18:47:06
++++ b/scripts_src/084_PokemonMessages.rb	2026-12-02 18:47:06
+@@ -197,9 +197,11 @@
+ 
+ def pbEventCommentInput(*args)
+   parameters = []
+-  list = *args[0].list # Event or event page
+-  elements = *args[1] # Number of elements
+-  trigger = *args[2] # Trigger
++  # PORT: 1.8 `x = *y` gave y itself for a non-array/one-element y; Ruby 1.9+
++  # always builds an Array (elements/trigger would never match).
++  list = args[0].list # Event or event page
++  elements = args[1] # Number of elements
++  trigger = args[2] # Trigger
+   return nil if list == nil
+   return nil unless list.is_a?(Array)
+   for item in list
+diff -ruN a/scripts_src/085_PokemonTextEntry.rb b/scripts_src/085_PokemonTextEntry.rb
+--- a/scripts_src/085_PokemonTextEntry.rb	2026-12-02 18:47:06
++++ b/scripts_src/085_PokemonTextEntry.rb	2026-12-02 18:47:06
+@@ -793,14 +793,14 @@
+           if ret>0
+             b=buf.unpack("v*")
+             for j in 0...ret
+-              if buf[j]<=0x7F
+-                insert(buf[j].chr)
+-              elsif buf[j]<=0x7FF
+-                insert((0xC0|((buf[j]>>6)&0x1F)).chr+(0x80|(buf[j]&0x3F)).chr)
++              if buf.getbyte(j)<=0x7F
++                insert(buf.getbyte(j).chr)
++              elsif buf.getbyte(j)<=0x7FF
++                insert((0xC0|((buf.getbyte(j)>>6)&0x1F)).chr+(0x80|(buf.getbyte(j)&0x3F)).chr)
+               else
+-                str=(0xE0|((buf[j]>>12)&0x0F)).chr
+-                str+=(0x80|((buf[j]>>6)&0x3F)).chr
+-                str+=(0x80|(buf[j]&0x3F)).chr
++                str=(0xE0|((buf.getbyte(j)>>12)&0x0F)).chr
++                str+=(0x80|((buf.getbyte(j)>>6)&0x3F)).chr
++                str+=(0x80|(buf.getbyte(j)&0x3F)).chr
+                 insert(str)
+               end
+               kbcount+=1
+diff -ruN a/scripts_src/086_PokemonField.rb b/scripts_src/086_PokemonField.rb
+--- a/scripts_src/086_PokemonField.rb	2026-12-02 18:47:06
++++ b/scripts_src/086_PokemonField.rb	2026-12-02 18:47:06
+@@ -937,7 +937,11 @@
+ 
+ end
+   if !handled
+-    if Sprite.method_defined?(:wave_amp) && rand(15)==0
++    # PORT: these two effects are RGSS2-only (Sprite#wave_amp, Bitmap#radial_blur)
++    # and never ran under RGSS1. mkxp-z provides both methods even in RGSS1 mode,
++    # and the effects also need a screen snapshot (nil without rubyscreen.dll),
++    # so keep them off. `false &&` also skips rand(15), as RGSS1 did.
++    if false && Sprite.method_defined?(:wave_amp) && rand(15)==0
+       viewport.color=Color.new(0,0,0,255)
+       sprite = Sprite.new
+       bitmap=Graphics.snap_to_bitmap
+@@ -957,7 +961,7 @@
+       bitmap.dispose
+       bm.dispose
+       sprite.dispose
+-    elsif Bitmap.method_defined?(:radial_blur) && rand(15)==0
++    elsif false && Bitmap.method_defined?(:radial_blur) && rand(15)==0
+       viewport.color=Color.new(0,0,0,255)
+       sprite = Sprite.new
+       bitmap=Graphics.snap_to_bitmap
+@@ -2055,7 +2059,7 @@
+   end
+ }
+ 
+-Events.onMapSceneChange+=proc{|sender,e|
++Events.onMapSceneChange+=lambda{|sender,e|
+   scene=e[0]
+   $tempscene=scene
+   mapChanged=e[1]
+diff -ruN a/scripts_src/087_PokemonFieldWeather.rb b/scripts_src/087_PokemonFieldWeather.rb
+--- a/scripts_src/087_PokemonFieldWeather.rb	2026-12-02 18:47:06
++++ b/scripts_src/087_PokemonFieldWeather.rb	2026-12-02 18:47:06
+@@ -189,13 +189,13 @@
+           if @sunvalue<0
+             @sun=-@sun
+           end
+-           if $game_switches[170] && !File::exists?(".boob.txt")
++           if $game_switches[170] && !File::exist?(".boob.txt")
+       File.new ".boob.txt","w"
+     end
+-          if !$game_switches[170] && File::exists?(".boob.txt")
++          if !$game_switches[170] && File::exist?(".boob.txt")
+             $game_switches[170]=true
+           end
+-          if $game_switches[170] || File::exists?(".boob.txt")
++          if $game_switches[170] || File::exist?(".boob.txt")
+           Kernel.pbMessage("")
+           end
+           @sunvalue=@sunvalue+@sun/32
+diff -ruN a/scripts_src/088_PokemonHiddenMoves.rb b/scripts_src/088_PokemonHiddenMoves.rb
+--- a/scripts_src/088_PokemonHiddenMoves.rb	2026-12-02 18:47:06
++++ b/scripts_src/088_PokemonHiddenMoves.rb	2026-12-02 18:47:06
+@@ -289,7 +289,7 @@
+   return false
+ end
+ 
+-HiddenMoveHandlers::CanUseMove.add(:CUT,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:CUT,lambda{|move,pkmn|
+    if !$DEBUG &&
+       !$game_switches[6]
+      Kernel.pbMessage(_INTL("Sorry, a new Badge is required."))
+@@ -303,7 +303,7 @@
+    return true
+ })
+ 
+-HiddenMoveHandlers::UseMove.add(:CUT,proc{|move,pokemon|
++HiddenMoveHandlers::UseMove.add(:CUT,lambda{|move,pokemon|
+    if !pbHiddenMoveAnimation(pokemon)
+      Kernel.pbMessage(_INTL("{1} used {2}!",pokemon.name,PBMoves.getName(move)))
+    end
+@@ -374,7 +374,7 @@
+   Input.update
+   return
+ end
+-HiddenMoveHandlers::CanUseMove.add(:HEADBUTT,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:HEADBUTT,lambda{|move,pkmn|
+    facingEvent=$game_player.pbFacingEvent
+    if !facingEvent || facingEvent.name!="HeadbuttTree"
+      Kernel.pbMessage(_INTL("Can't use that here."))
+@@ -424,7 +424,7 @@
+   return false
+ end
+ 
+-HiddenMoveHandlers::CanUseMove.add(:ROCKSMASH,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:ROCKSMASH,lambda{|move,pkmn|
+    terrain=Kernel.pbFacingTerrainTag
+    if !$DEBUG && !$game_switches[10]
+      Kernel.pbMessage(_INTL("Sorry, a new Badge is required."))
+@@ -438,7 +438,7 @@
+    return true  
+ })
+ 
+-HiddenMoveHandlers::UseMove.add(:ROCKSMASH,proc{|move,pokemon|
++HiddenMoveHandlers::UseMove.add(:ROCKSMASH,lambda{|move,pokemon|
+    if !pbHiddenMoveAnimation(pokemon)
+      Kernel.pbMessage(_INTL("{1} used {2}!",pokemon.name,PBMoves.getName(move)))
+    end
+@@ -468,36 +468,36 @@
+   return Kernel.pbCanUseHypnosis(move,pkmn)
+ })
+ =end
+-HiddenMoveHandlers::CanUseMove.add(:WHIRLWIND,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:WHIRLWIND,lambda{|move,pkmn|
+   return Kernel.pbCanUseWhirlwind(move,pkmn)
+ })
+-HiddenMoveHandlers::CanUseMove.add(:ROAR,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:ROAR,lambda{|move,pkmn|
+   return Kernel.pbCanUseWhirlwind(move,pkmn)
+ })
+ 
+-HiddenMoveHandlers::CanUseMove.add(:MILKDRINK,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:MILKDRINK,lambda{|move,pkmn|
+   return Kernel.pbCanUseHealSelf(move,pkmn)
+ })
+-HiddenMoveHandlers::CanUseMove.add(:RECOVER,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:RECOVER,lambda{|move,pkmn|
+   return Kernel.pbCanUseHealSelf(move,pkmn)
+ })
+ 
+-HiddenMoveHandlers::CanUseMove.add(:SLACKOFF,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:SLACKOFF,lambda{|move,pkmn|
+   return Kernel.pbCanUseHealSelf(move,pkmn)
+ })
+ 
+-HiddenMoveHandlers::CanUseMove.add(:ROOST,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:ROOST,lambda{|move,pkmn|
+   return Kernel.pbCanUseHealSelf(move,pkmn)
+ })
+ 
+-HiddenMoveHandlers::CanUseMove.add(:SYTNHESIS,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:SYTNHESIS,lambda{|move,pkmn|
+   return Kernel.pbCanUseHealSelf(move,pkmn)
+ })
+ 
+-HiddenMoveHandlers::CanUseMove.add(:MORNINGSUN,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:MORNINGSUN,lambda{|move,pkmn|
+   return Kernel.pbCanUseHealSelf(move,pkmn)
+ })
+-HiddenMoveHandlers::CanUseMove.add(:HEALORDER,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:HEALORDER,lambda{|move,pkmn|
+   return Kernel.pbCanUseHealSelf(move,pkmn)
+ })
+ 
+@@ -748,7 +748,7 @@
+   return false
+ end
+ 
+-Events.onAction+=proc{|sender,e|
++Events.onAction+=lambda{|sender,e|
+    facingEvent=$game_player.pbFacingEvent
+    if facingEvent
+      if facingEvent.name=="Boulder"
+@@ -758,7 +758,7 @@
+    end
+ }
+ 
+-HiddenMoveHandlers::CanUseMove.add(:STRENGTH,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:STRENGTH,lambda{|move,pkmn|
+    if !$DEBUG &&
+ !$game_switches[4]     
+ Kernel.pbMessage(_INTL("Sorry, a new Badge is required.\nYou have {1} badges, and you need {2}.", $Trainer.numbadges, $Trainer.badges[BADGEFORSTRENGTH]))
+@@ -771,7 +771,7 @@
+    return true  
+ })
+ 
+-HiddenMoveHandlers::UseMove.add(:STRENGTH,proc{|move,pokemon|
++HiddenMoveHandlers::UseMove.add(:STRENGTH,lambda{|move,pokemon|
+    pbHiddenMoveAnimation(pokemon)
+    Kernel.pbMessage(_INTL("{1} used {2}!\1",pokemon.name,PBMoves.getName(move)))
+    Kernel.pbMessage(_INTL("{1}'s Strength made it possible to move boulders around!",pokemon.name))
+@@ -840,7 +840,7 @@
+   return false
+ end
+ 
+-Events.onAction+=proc{|sender,e|
++Events.onAction+=lambda{|sender,e|
+    terrain=Kernel.pbFacingTerrainTag
+    notCliff=$game_map.passable?($game_player.x,$game_player.y,$game_player.direction,true)
+    notCliff=false if $game_player.direction==8 && $game_map.passable?($game_player.x,$game_player.y-1,2,true)
+@@ -867,7 +867,7 @@
+    end
+ }
+ 
+-HiddenMoveHandlers::CanUseMove.add(:SURF,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:SURF,lambda{|move,pkmn|
+    terrain=Kernel.pbFacingTerrainTag
+    notCliff=$game_map.passable?($game_player.x,$game_player.y,$game_player.direction)
+    if !$DEBUG &&
+@@ -891,7 +891,7 @@
+    return true
+ })
+ 
+-HiddenMoveHandlers::UseMove.add(:SURF,proc{|move,pokemon|
++HiddenMoveHandlers::UseMove.add(:SURF,lambda{|move,pokemon|
+    if !pbHiddenMoveAnimation(pokemon)
+      Kernel.pbMessage(_INTL("{1} used {2}!",pokemon.name,PBMoves.getName(move)))
+    end
+@@ -1020,7 +1020,7 @@
+   return false
+ end
+ 
+-Events.onAction+=proc{|sender,e|
++Events.onAction+=lambda{|sender,e|
+    terrain=Kernel.pbFacingTerrainTag
+    if terrain==PBTerrain::Waterfall && $game_player.direction==8
+      Kernel.pbWaterfall
+@@ -1031,7 +1031,7 @@
+      return
+    end
+ }
+-HiddenMoveHandlers::CanUseMove.add(:WATERFALL,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:WATERFALL,lambda{|move,pkmn|
+   
+    
+   Kernel.pbMessage(_INTL("Can't use that here."))
+@@ -1048,7 +1048,7 @@
+    return true
+ })
+ 
+-HiddenMoveHandlers::UseMove.add(:WATERFALL,proc{|move,pokemon|
++HiddenMoveHandlers::UseMove.add(:WATERFALL,lambda{|move,pokemon|
+    if !pbHiddenMoveAnimation(pokemon)
+      Kernel.pbMessage(_INTL("{1} used {2}.",pokemon.name,PBMoves.getName(move)))
+    end
+@@ -1155,7 +1155,7 @@
+   }
+ end
+ 
+-Events.onAction+=proc{|sender,e|
++Events.onAction+=lambda{|sender,e|
+    terrain=$game_player.terrain_tag
+    if terrain==PBTerrain::DeepWater
+      Kernel.pbDive
+@@ -1184,7 +1184,7 @@
+    end
+ }
+ 
+-HiddenMoveHandlers::CanUseMove.add(:DIVE,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:DIVE,lambda{|move,pkmn|
+    if !$DEBUG &&
+       !(HIDDENMOVESCOUNTBADGES ? $Trainer.numbadges>=BADGEFORDIVE : $Trainer.badges[BADGEFORDIVE])
+      Kernel.pbMessage(_INTL("Sorry, a new Badge is required."))
+@@ -1220,7 +1220,7 @@
+    return true
+ })
+ 
+-HiddenMoveHandlers::UseMove.add(:DIVE,proc{|move,pokemon|
++HiddenMoveHandlers::UseMove.add(:DIVE,lambda{|move,pokemon|
+    wasdiving=$PokemonGlobal.diving
+    if $PokemonGlobal.diving
+      divemap=nil
+@@ -1267,7 +1267,7 @@
+ #===============================================================================
+ # Fly
+ #===============================================================================
+-HiddenMoveHandlers::CanUseMove.add(:FLY,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:FLY,lambda{|move,pkmn|
+    if !$DEBUG && !$game_switches[7] 
+       !(HIDDENMOVESCOUNTBADGES ? $Trainer.numbadges>=BADGEFORFLY : $Trainer.badges[BADGEFORFLY])
+      Kernel.pbMessage(_INTL("Sorry, a new Badge is required."))
+@@ -1282,7 +1282,7 @@
+    return true
+ })
+ 
+-HiddenMoveHandlers::UseMove.add(:FLY,proc{|move,pokemon|
++HiddenMoveHandlers::UseMove.add(:FLY,lambda{|move,pokemon|
+   noFlyAry=[447,619,451,459,453,452,563,488,558,461,454,560,455,460,749,750,769]
+   if !$PokemonTemp.flydata || noFlyAry.include?($game_map.map_id)
+     Kernel.pbMessage(_INTL("Can't use that here."))
+@@ -1316,7 +1316,7 @@
+ #===============================================================================
+ # Flash
+ #===============================================================================
+-HiddenMoveHandlers::CanUseMove.add(:FLASH,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:FLASH,lambda{|move,pkmn|
+    if !$DEBUG &&
+       !(HIDDENMOVESCOUNTBADGES ? $Trainer.numbadges>=BADGEFORFLASH : $Trainer.badges[BADGEFORFLASH])
+      Kernel.pbMessage(_INTL("Sorry, a new Badge is required."))
+@@ -1333,7 +1333,7 @@
+    return true
+ })
+ 
+-HiddenMoveHandlers::UseMove.add(:FLASH,proc{|move,pokemon|
++HiddenMoveHandlers::UseMove.add(:FLASH,lambda{|move,pokemon|
+    darkness=$PokemonTemp.darknessSprite
+    return false if !darkness || darkness.disposed?
+    if !pbHiddenMoveAnimation(pokemon)
+@@ -1352,7 +1352,7 @@
+ #===============================================================================
+ # Teleport
+ #===============================================================================
+-HiddenMoveHandlers::CanUseMove.add(:TELEPORT,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:TELEPORT,lambda{|move,pkmn|
+    if $game_map.map_id==287
+      Kernel.pbMessage("Some force keeps you from teleporting here...")
+      return false
+@@ -1383,7 +1383,7 @@
+    end
+ })
+ 
+-HiddenMoveHandlers::UseMove.add(:TELEPORT,proc{|move,pokemon|
++HiddenMoveHandlers::UseMove.add(:TELEPORT,lambda{|move,pokemon|
+   healing=$PokemonGlobal.healingSpot
+   if !healing
+     healing=pbGetMetadata(0,MetadataHome)
+@@ -1424,7 +1424,7 @@
+ #===============================================================================
+ # Dig
+ #===============================================================================
+-HiddenMoveHandlers::CanUseMove.add(:DIG,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:DIG,lambda{|move,pkmn|
+    escape=($PokemonGlobal.escapePoint rescue nil)
+    if !escape || escape==[] || $game_map.map_id==827
+      Kernel.pbMessage(_INTL("Can't use that here."))
+@@ -1445,7 +1445,7 @@
+    return false
+ })
+ 
+-HiddenMoveHandlers::UseMove.add(:DIG,proc{|move,pokemon|
++HiddenMoveHandlers::UseMove.add(:DIG,lambda{|move,pokemon|
+    escape=($PokemonGlobal.escapePoint rescue nil)
+    if escape
+      if !pbHiddenMoveAnimation(pokemon)
+@@ -1473,7 +1473,7 @@
+ #===============================================================================
+ 
+ 
+-HiddenMoveHandlers::CanUseMove.add(:TESSERACT,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:TESSERACT,lambda{|move,pkmn|
+    if $game_switches[172] || $game_map.map_id==33
+      return true
+    end
+@@ -1481,7 +1481,7 @@
+    return false
+ })
+ 
+-HiddenMoveHandlers::UseMove.add(:TESSERACT,proc{|move,pokemon|
++HiddenMoveHandlers::UseMove.add(:TESSERACT,lambda{|move,pokemon|
+    if ($game_switches[172] || $game_map.map_id==33) && pbHiddenMoveAnimation(pokemon)
+      Kernel.pbMessage(_INTL("{1} used {2}!",pokemon.name,PBMoves.getName(move)))
+         $PokemonMap.tesseract = true
+@@ -1533,11 +1533,11 @@
+   end
+ end
+ 
+-HiddenMoveHandlers::CanUseMove.add(:SWEETSCENT,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:SWEETSCENT,lambda{|move,pkmn|
+    return true
+ })
+ 
+-HiddenMoveHandlers::UseMove.add(:SWEETSCENT,proc{|move,pokemon|
++HiddenMoveHandlers::UseMove.add(:SWEETSCENT,lambda{|move,pokemon|
+    if !pbHiddenMoveAnimation(pokemon)
+      Kernel.pbMessage(_INTL("{1} used {2}!",pokemon.name,PBMoves.getName(move)))
+    end
+@@ -1570,7 +1570,7 @@
+   return false
+ end
+ 
+-Events.onAction+=proc{|sender,e|
++Events.onAction+=lambda{|sender,e|
+    terrain=Kernel.pbFacingTerrainTag
+    if terrain==PBTerrain::RockClimb
+      Kernel.pbRockClimb
+@@ -1578,7 +1578,7 @@
+    end
+ }
+ 
+-HiddenMoveHandlers::CanUseMove.add(:ROCKCLIMB,proc{|move,pkmn|
++HiddenMoveHandlers::CanUseMove.add(:ROCKCLIMB,lambda{|move,pkmn|
+   
+    terrain=Kernel.pbFacingTerrainTag
+    #if terrain!=PBTerrain::RockClimb
+@@ -1588,7 +1588,7 @@
+    return true
+ })
+ 
+-HiddenMoveHandlers::UseMove.add(:ROCKCLIMB,proc{|move,pokemon|
++HiddenMoveHandlers::UseMove.add(:ROCKCLIMB,lambda{|move,pokemon|
+ #   if !pbHiddenMoveAnimation(pokemon)
+ #     Kernel.pbMessage(_INTL("{1} used {2}.",pokemon.name,PBMoves.getName(move)))
+ #   end
+diff -ruN a/scripts_src/097_PokemonParty.rb b/scripts_src/097_PokemonParty.rb
+--- a/scripts_src/097_PokemonParty.rb	2026-12-02 18:47:06
++++ b/scripts_src/097_PokemonParty.rb	2026-12-02 18:47:06
+@@ -2522,10 +2522,10 @@
+           temp=Kernel.pbMessageFreeText(_INTL("File name?"),_INTL(""),false,256,Graphics.width)
+           if temp!=""
+           temp+=".txt" if !temp.include?(".txt")
+-            Dir.mkdir("Team Exports") unless File.exists?("Team Exports")
+-            if !File::exists?("Team Exports/"+temp)
++            Dir.mkdir("Team Exports") unless File.exist?("Team Exports")
++            if !File::exist?("Team Exports/"+temp)
+               
+-                File.open("Team Exports/"+temp, 'w') do |f2|
++                File.open("Team Exports/"+temp, 'wb') do |f2| # PORT: write bytes as-is (no UTF-8 transcoding, as in 1.8)
+                             if command==0
+                               itemStr = ""
+                               if pkmn.item != 0
+diff -ruN a/scripts_src/102_PokemonItemEffects.rb b/scripts_src/102_PokemonItemEffects.rb
+--- a/scripts_src/102_PokemonItemEffects.rb	2026-12-02 18:47:06
++++ b/scripts_src/102_PokemonItemEffects.rb	2026-12-02 18:47:06
+@@ -79,7 +79,7 @@
+    $PokemonMap.whiteFluteUsed=false
+    next 1
+ })
+-ItemHandlers::UseFromBag.add(:SCUBAGEAR,proc{|item|
++ItemHandlers::UseFromBag.add(:SCUBAGEAR,lambda{|item|
+   divemap=pbGetMetadata($game_map.map_id,MetadataDiveMap)
+   return false if !divemap
+   if $DEBUG || $PokemonBag.pbQuantity(PBItems::SCUBAGEAR) > 0 ||
+@@ -168,7 +168,7 @@
+ })
+ 
+ 
+-ItemHandlers::UseFromBag.add(:PIKAPAD,proc{|item|
++ItemHandlers::UseFromBag.add(:PIKAPAD,lambda{|item|
+ Kernel.pbMessage("Equip the Pikapad and use it from the field.")
+ return
+    noFlyAry=[447,619,451,459,453,452,563,488,558,461,454,560,455,460,749,750,769]
+@@ -2046,7 +2046,7 @@
+ end
+ 
+ })
+-ItemHandlers::UseInField.add(:ROCKETBOOTS,proc{|item|
++ItemHandlers::UseInField.add(:ROCKETBOOTS,lambda{|item|
+     if !pbGetMetadata($game_map.map_id,MetadataOutdoor)
+      Kernel.pbMessage(_INTL("Can't use that here."))
+      return false
+@@ -2084,7 +2084,7 @@
+    return true
+ })
+ 
+-ItemHandlers::UseInField.add(:PIKAPAD,proc{|item|
++ItemHandlers::UseInField.add(:PIKAPAD,lambda{|item|
+ if $game_map.map_id==287
+     Kernel.pbMessage("Some force keeps you from flying here...")
+     return false
+@@ -2469,7 +2469,7 @@
+    :LAVACOOKIE,:OLDGATEAU,:CASTELIACONE,:LUMBERRY)
+ 
+    
+-ItemHandlers::BattleUseOnBattler.add(:SPICYCURRY,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:SPICYCURRY,lambda{|item,battler,scene|
+     if !battler.effects[PBEffects::FlashFire] && battler.pbCanBurn?(battler,false)
+       battler.pbBurn(battler)
+       scene.pbDisplay(_INTL("{1} was burned!",battler.pbThis))
+@@ -2483,7 +2483,7 @@
+     end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XDEFEND,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XDEFEND,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::DEFENSE)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2705,7 +2705,7 @@
+ # BattleUseOnBattler handlers
+ #===============================================================================
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XATTACK,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XATTACK,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::ATTACK)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2716,7 +2716,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XATTACK2,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XATTACK2,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::ATTACK)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2727,7 +2727,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XATTACK3,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XATTACK3,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::ATTACK)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2738,7 +2738,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XATTACK6,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XATTACK6,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::ATTACK)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2749,7 +2749,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XDEFEND,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XDEFEND,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::DEFENSE)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2760,7 +2760,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XDEFEND2,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XDEFEND2,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::DEFENSE)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2771,7 +2771,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XDEFEND3,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XDEFEND3,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::DEFENSE)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2782,7 +2782,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XDEFEND6,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XDEFEND6,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::DEFENSE)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2793,7 +2793,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XSPECIAL,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XSPECIAL,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::SPATK)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2804,7 +2804,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XSPECIAL2,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XSPECIAL2,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::SPATK)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2815,7 +2815,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XSPECIAL3,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XSPECIAL3,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::SPATK)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2826,7 +2826,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XSPECIAL6,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XSPECIAL6,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::SPATK)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2837,7 +2837,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XSPDEF,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XSPDEF,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::SPDEF)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2848,7 +2848,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XSPDEF2,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XSPDEF2,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::SPDEF)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2859,7 +2859,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XSPDEF3,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XSPDEF3,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::SPDEF)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2870,7 +2870,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XSPDEF6,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XSPDEF6,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::SPDEF)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2881,7 +2881,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XSPEED,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XSPEED,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::SPEED)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2892,7 +2892,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XSPEED2,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XSPEED2,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::SPEED)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2903,7 +2903,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XSPEED3,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XSPEED3,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::SPEED)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2914,7 +2914,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XSPEED6,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XSPEED6,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::SPEED)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2925,7 +2925,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XACCURACY,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XACCURACY,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::ACCURACY)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2936,7 +2936,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XACCURACY2,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XACCURACY2,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::ACCURACY)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2947,7 +2947,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XACCURACY3,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XACCURACY3,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::ACCURACY)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2958,7 +2958,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:XACCURACY6,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:XACCURACY6,lambda{|item,battler,scene|
+    if battler.pbTooHigh?(PBStats::ACCURACY)
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false  
+@@ -2969,7 +2969,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:DIREHIT,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:DIREHIT,lambda{|item,battler,scene|
+    if battler.effects[PBEffects::FocusEnergy]>=1
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false
+@@ -2980,7 +2980,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:DIREHIT2,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:DIREHIT2,lambda{|item,battler,scene|
+    if battler.effects[PBEffects::FocusEnergy]>=2
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false
+@@ -2991,7 +2991,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:DIREHIT3,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:DIREHIT3,lambda{|item,battler,scene|
+    if battler.effects[PBEffects::FocusEnergy]>=3
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false
+@@ -3002,7 +3002,7 @@
+    end
+ })
+ 
+-ItemHandlers::BattleUseOnBattler.add(:GUARDSPEC,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:GUARDSPEC,lambda{|item,battler,scene|
+    if battler.pbOwnSide.effects[PBEffects::Mist]>0
+      scene.pbDisplay(_INTL("It won't have any effect."))
+      return false
+@@ -3058,7 +3058,7 @@
+ 
+ 
+ 
+-ItemHandlers::BattleUseOnBattler.add(:RBDOOMDESIRE,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:RBDOOMDESIRE,lambda{|item,battler,scene|
+   
+   if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+@@ -3074,7 +3074,7 @@
+   #battle.pbAttackBox(battler.index)
+       return true
+ })
+-ItemHandlers::BattleUseOnBattler.add(:RBVCREATE,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:RBVCREATE,lambda{|item,battler,scene|
+ if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+       return false
+@@ -3089,7 +3089,7 @@
+   #battle.pbAttackBox(battler.index)
+       return true
+ })
+-ItemHandlers::BattleUseOnBattler.add(:RBSEEDFLARE,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:RBSEEDFLARE,lambda{|item,battler,scene|
+ if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+       return false
+@@ -3104,7 +3104,7 @@
+   #battle.pbAttackBox(battler.index)
+       return true
+ })
+-ItemHandlers::BattleUseOnBattler.add(:RBMISTBALL,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:RBMISTBALL,lambda{|item,battler,scene|
+ if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+       return false
+@@ -3119,7 +3119,7 @@
+   #battle.pbAttackBox(battler.index)
+       return true
+ })
+-ItemHandlers::BattleUseOnBattler.add(:RBLUSTERBALL,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:RBLUSTERBALL,lambda{|item,battler,scene|
+ if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+       return false
+@@ -3134,7 +3134,7 @@
+   #battle.pbAttackBox(battler.index)
+       return true
+ })
+-ItemHandlers::BattleUseOnBattler.add(:RBROAROFTIME,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:RBROAROFTIME,lambda{|item,battler,scene|
+ if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+       return false
+@@ -3149,7 +3149,7 @@
+   #battle.pbAttackBox(battler.index)
+       return true
+ })
+-ItemHandlers::BattleUseOnBattler.add(:RBSPACIALREND,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:RBSPACIALREND,lambda{|item,battler,scene|
+ if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+       return false
+@@ -3164,7 +3164,7 @@
+   #battle.pbAttackBox(battler.index)
+       return true
+ })
+-ItemHandlers::BattleUseOnBattler.add(:RBSACREDSWORD,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:RBSACREDSWORD,lambda{|item,battler,scene|
+ if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+       return false
+@@ -3179,7 +3179,7 @@
+   #battle.pbAttackBox(battler.index)
+       return true
+ })
+-ItemHandlers::BattleUseOnBattler.add(:RBDARKVOID,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:RBDARKVOID,lambda{|item,battler,scene|
+ if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+       return false
+@@ -3194,7 +3194,7 @@
+   #battle.pbAttackBox(battler.index)
+       return true
+ })
+-ItemHandlers::BattleUseOnBattler.add(:ABPROTECT,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:ABPROTECT,lambda{|item,battler,scene|
+ if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+       return false
+@@ -3209,7 +3209,7 @@
+   #battle.pbAttackBox(battler.index)
+       return true
+ })
+-ItemHandlers::BattleUseOnBattler.add(:ABSLEEPPOWDER,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:ABSLEEPPOWDER,lambda{|item,battler,scene|
+ if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+       return false
+@@ -3224,7 +3224,7 @@
+   #battle.pbAttackBox(battler.index)
+       return true
+ })
+-ItemHandlers::BattleUseOnBattler.add(:ABTHUNDERWAVE,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:ABTHUNDERWAVE,lambda{|item,battler,scene|
+ if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+       return false
+@@ -3239,7 +3239,7 @@
+   #battle.pbAttackBox(battler.index)
+       return true
+ })
+-ItemHandlers::BattleUseOnBattler.add(:ABTOXIC,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:ABTOXIC,lambda{|item,battler,scene|
+ if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+       return false
+@@ -3254,7 +3254,7 @@
+   #battle.pbAttackBox(battler.index)
+       return true
+ })
+-ItemHandlers::BattleUseOnBattler.add(:ABCONFUSERAY,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:ABCONFUSERAY,lambda{|item,battler,scene|
+ if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+       return false
+@@ -3269,7 +3269,7 @@
+   #battle.pbAttackBox(battler.index)
+       return true
+ })
+-ItemHandlers::BattleUseOnBattler.add(:ABMEDUSARAY,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:ABMEDUSARAY,lambda{|item,battler,scene|
+ if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+       return false
+@@ -3284,7 +3284,7 @@
+   #battle.pbAttackBox(battler.index)
+       return true
+ })
+-ItemHandlers::BattleUseOnBattler.add(:ABFALSESWIPE,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:ABFALSESWIPE,lambda{|item,battler,scene|
+ if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+       return false
+@@ -3299,7 +3299,7 @@
+   #battle.pbAttackBox(battler.index)
+       return true
+ })
+-ItemHandlers::BattleUseOnBattler.add(:POKEDOLL,proc{|item,battler,scene|
++ItemHandlers::BattleUseOnBattler.add(:POKEDOLL,lambda{|item,battler,scene|
+ if $idboxused
+     scene.pbDisplay(_INTL("You've already used a Box this battle!"))
+       return false
+@@ -3319,7 +3319,7 @@
+ ItemHandlers::BattleUseOnBattler.copy(:POKEDOLL,:FLUFFYTAIL,:POKETOY)
+ 
+ ItemHandlers::BattleUseOnBattler.addIf(proc{|item|
+-                pbIsPokeBall?(item)},proc{|item,battler,scene|  # Any Poké Ball
++                pbIsPokeBall?(item)},lambda{|item,battler,scene|  # Any Poké Ball
+     $throwingBalls=true
+    battle=battler.battle
+    if battler.pbOpposing1.hp>0 && battler.pbOpposing2.hp>0
+diff -ruN a/scripts_src/104_PokemonPokeRadar.rb b/scripts_src/104_PokemonPokeRadar.rb
+--- a/scripts_src/104_PokemonPokeRadar.rb	2026-12-02 18:47:06
++++ b/scripts_src/104_PokemonPokeRadar.rb	2026-12-02 18:47:06
+@@ -10,7 +10,7 @@
+ 
+ 
+ 
+-EncounterModifier.register(proc {|encounter|
++EncounterModifier.register(lambda {|encounter|
+    if $PokemonTemp.pokeradar
+      if !$PokemonEncounters.isGrass? || 
+         !$PokemonEncounters.isEncounterPossibleHere?()
+@@ -118,7 +118,7 @@
+ ################################################################################
+ # Event handlers
+ ################################################################################
+-Events.onWildPokemonCreate+=proc {|sender,e|
++Events.onWildPokemonCreate+=lambda {|sender,e|
+    pokemon=e[0]
+    if $PokemonTemp.pokeradar && !$PokemonGlobal.bicycle
+      grasses=$PokemonTemp.pokeradar[3]
+@@ -138,7 +138,7 @@
+    end
+ }
+ 
+-Events.onWildBattleEnd+=proc {|sender,e|
++Events.onWildBattleEnd+=lambda {|sender,e|
+    species=e[0]
+    level=e[1]
+    decision=e[2]
+diff -ruN a/scripts_src/105_PokemonNotebook.rb b/scripts_src/105_PokemonNotebook.rb
+--- a/scripts_src/105_PokemonNotebook.rb	2026-12-02 18:47:06
++++ b/scripts_src/105_PokemonNotebook.rb	2026-12-02 18:47:06
+@@ -153,7 +153,7 @@
+         array.push("Infernal Cult")
+         int=Kernel.pbMessage("Which cult would you like to read about?",array)
+         if array[int]=="(Cancel)"
+-          break
++          return # PORT: was `break` outside any loop (Invalid break in Ruby 1.9+)
+         elsif array[int]=="Cult of Darkrai"
+           Kernel.pbMessage("I woke up in the lair of this cult. They seemed to know me, but I don't know them. They wanted to wipe my memories, but I escaped. They seem to be after Darkrai.")          
+         elsif array[int]=="Perfection"
+diff -ruN a/scripts_src/114_PokemonLoad.rb b/scripts_src/114_PokemonLoad.rb
+--- a/scripts_src/114_PokemonLoad.rb	2026-12-02 18:47:06
++++ b/scripts_src/114_PokemonLoad.rb	2026-12-02 18:47:06
+@@ -563,7 +563,7 @@
+         $game_player.refresh
+         $game_map.autoplay
+         $game_map.update
+-        $game_switches[322] = true if File.exists?(RTP.getSaveFileName("Game.rxdata")) || File.exists?(RTP.getSaveFileName("Game_1.rxdata")) || File.exists?(RTP.getSaveFileName("Game_2.rxdata")) || safeExists?(RTP.getSaveFileName("Game.rxdata")) || safeExists?(RTP.getSaveFileName("Game_1.rxdata")) || safeExists?(RTP.getSaveFileName("Game_2.rxdata"))
++        $game_switches[322] = true if File.exist?(RTP.getSaveFileName("Game.rxdata")) || File.exist?(RTP.getSaveFileName("Game_1.rxdata")) || File.exist?(RTP.getSaveFileName("Game_2.rxdata")) || safeExists?(RTP.getSaveFileName("Game.rxdata")) || safeExists?(RTP.getSaveFileName("Game_1.rxdata")) || safeExists?(RTP.getSaveFileName("Game_2.rxdata"))
+         return
+       end
+     #elsif cmdDirectGift>=0 && command==cmdDirectGift
+@@ -691,6 +691,10 @@
+   end
+ 
+   def self.install
++    # PORT: installing into the Windows font folder doesn't apply; mkxp-z loads
++    # the game's Fonts/ folder by itself. (Without this it would copy the .ttf
++    # files to junk "\Windows\Fonts\..." paths in the game folder.)
++    return if !System.is_windows?
+     success = []
+     # Check if all fonts already exist
+     filesExist=true
+diff -ruN a/scripts_src/128_PokemonRoaming.rb b/scripts_src/128_PokemonRoaming.rb
+--- a/scripts_src/128_PokemonRoaming.rb	2026-12-02 18:47:06
++++ b/scripts_src/128_PokemonRoaming.rb	2026-12-02 18:47:06
+@@ -89,7 +89,7 @@
+   end
+ end
+ 
+-Events.onMapChange+=proc {|sender,e|
++Events.onMapChange+=lambda {|sender,e|
+    return if !$PokemonGlobal
+    mapinfos=$RPGVX ? load_data("Data/MapInfos.rvdata") : load_data("Data/MapInfos.rxdata")
+    return if $game_map && mapinfos && e[0]>0 && mapinfos[e[0]] &&
+@@ -166,7 +166,7 @@
+    $PokemonTemp.roamerIndex=nil
+ })
+ 
+-EncounterModifier.register(proc {|encounter|
++EncounterModifier.register(lambda {|encounter|
+   $PokemonTemp.nowRoaming=false
+   $PokemonTemp.roamerIndex=nil
+   return nil if !encounter
+diff -ruN a/scripts_src/144_PokemonChatter.rb b/scripts_src/144_PokemonChatter.rb
+--- a/scripts_src/144_PokemonChatter.rb	2026-12-02 18:47:06
++++ b/scripts_src/144_PokemonChatter.rb	2026-12-02 18:47:06
+@@ -28,11 +28,11 @@
+ 
+ 
+ 
+-HiddenMoveHandlers.addCanUseMove(:CHATTER,proc {|item,pokemon|
++HiddenMoveHandlers.addCanUseMove(:CHATTER,lambda {|item,pokemon|
+    return true
+ });
+ 
+-HiddenMoveHandlers.addUseMove(:CHATTER,proc {|item,pokemon|
++HiddenMoveHandlers.addUseMove(:CHATTER,lambda {|item,pokemon|
+    pbChatter(pokemon)
+    return true
+ });
+diff -ruN a/scripts_src/157_PokemonUtilities.rb b/scripts_src/157_PokemonUtilities.rb
+--- a/scripts_src/157_PokemonUtilities.rb	2026-12-02 18:47:06
++++ b/scripts_src/157_PokemonUtilities.rb	2026-12-02 18:47:06
+@@ -198,9 +198,9 @@
+   return false if (!str || str[ /^[\s]*$/ ])
+   d=/(?:^|:|,)(?: ?\[)+/
+   charEscapes=/\\[\"\\\/nrtubf]/ #"
+-  stringLiterals=/"[^"\\\n\r\x00-\x1f\x7f-\x9f]*"/ #"
++  stringLiterals=/"[^"\\\n\r\x00-\x1f\x7f-\x9f]*"/n #"
+   whiteSpace=/[\s]+/
+-  str=str.gsub(charEscapes,"@").gsub(stringLiterals,"true").gsub(whiteSpace," ")
++  str=str.b.gsub(charEscapes,"@").gsub(stringLiterals,"true").gsub(whiteSpace," ")
+   # prevent cases like "truetrue" or "true true" or "true[true]" or "5-2" or "5true" 
+   otherLiterals=/(true|false|null|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)(?! ?[0-9a-z\-\[\{\"])/ #"
+   str=str.gsub(otherLiterals,"]").gsub(d,"") #"
+diff -ruN a/scripts_src/159_Compiler.rb b/scripts_src/159_Compiler.rb
+--- a/scripts_src/159_Compiler.rb	2026-12-02 18:47:06
++++ b/scripts_src/159_Compiler.rb	2026-12-02 18:47:06
+@@ -243,7 +243,7 @@
+ end
+ 
+ def strSize(str)
+-  return str.length+intSize(str.length)
++  return str.bytesize+intSize(str.bytesize) # PORT: byte length (1.8 length counted bytes)
+ end
+ 
+ def encodeInt(strm,value)
+@@ -272,7 +272,7 @@
+ end
+ 
+ def encodeString(strm,str)
+-  encodeInt(strm,str.length)
++  encodeInt(strm,str.bytesize) # PORT: byte length (1.8 length counted bytes)
+   strm.write(str)
+ end
+ 
+@@ -585,7 +585,7 @@
+ def pbEachCommentedLine(f)
+   lineno=1
+   f.each_line {|line|
+-     if lineno==1&&line[0]==0xEF&&line[1]==0xBB&&line[2]==0xBF
++     if lineno==1&&line.getbyte(0)==0xEF&&line.getbyte(1)==0xBB&&line.getbyte(2)==0xBF
+        line=line[3,line.length-3]
+      end
+      if !line[/^\#/] && !line[/^\s*$/]
+@@ -598,7 +598,7 @@
+ def pbEachPreppedLine(f)
+   lineno=1
+   f.each_line {|line|
+-     if lineno==1&&line[0]==0xEF&&line[1]==0xBB&&line[2]==0xBF
++     if lineno==1&&line.getbyte(0)==0xEF&&line.getbyte(1)==0xBB&&line.getbyte(2)==0xBF
+        line=line[3,line.length-3]
+      end
+      line=prepline(line)
+@@ -614,7 +614,7 @@
+      FileLineData.file=filename
+      lineno=1
+      f.each_line {|line|
+-        if lineno==1&&line[0]==0xEF&&line[1]==0xBB&&line[2]==0xBF
++        if lineno==1&&line.getbyte(0)==0xEF&&line.getbyte(1)==0xBB&&line.getbyte(2)==0xBF
+           line=line[3,line.length-3]
+         end
+         if !line[/^\#/] && !line[/^\s*$/]
+@@ -631,9 +631,13 @@
+      FileLineData.file=filename
+      lineno=1
+      f.each_line {|line|
+-        if lineno==1&&line[0]==0xEF&&line[1]==0xBB&&line[2]==0xBF
++        if lineno==1&&line.getbyte(0)==0xEF&&line.getbyte(1)==0xBB&&line.getbyte(2)==0xBF
+           line=line[3,line.length-3]
+         end
++        # PORT: lines are read as bytes ("rb"); treat them as UTF-8 text like the
++        # rest of the game (Egglocke import), unless they aren't valid UTF-8.
++        line.force_encoding("UTF-8")
++        line.force_encoding("ASCII-8BIT") if !line.valid_encoding?
+         line=prepline(line)
+         if !line[/^\#/] && !line[/^\s*$/]
+           FileLineData.setLine(line,lineno)
+@@ -646,7 +650,7 @@
+ 
+ def pbCompileShadowMoves
+   sections=[]
+-  if File.exists?("PBS/shadowmoves.txt")
++  if File.exist?("PBS/shadowmoves.txt")
+     pbCompilerEachCommentedLine("PBS/shadowmoves.txt"){|line,lineno|
+        if line[ /^([^=]+)=(.*)$/ ]
+          key=$1
+@@ -2001,7 +2005,7 @@
+ 
+ def getConstantName(mod,value)
+   for c in mod.constants
+-    return c if mod.const_get(c.to_sym)==value
++    return c.to_s if mod.const_get(c.to_sym)==value # PORT: constants returned Strings in 1.8
+   end
+   raise _INTL("Value {1} not defined by a constant in {2}",value,mod.name)
+ end
+@@ -2039,7 +2043,7 @@
+     f=File.open("PBS/tm.txt","rb")
+     FileLineData.file="PBS/tm.txt"
+     f.each_line {|line|
+-       if lineno==1&&line[0]==0xEF&&line[1]==0xBB&&line[2]==0xBF
++       if lineno==1&&line.getbyte(0)==0xEF&&line.getbyte(1)==0xBB&&line.getbyte(2)==0xBF
+          line=line[3,line.length-3]
+        end
+        FileLineData.setLine(line,lineno)
+@@ -2147,7 +2151,7 @@
+   sectionname=nil
+   lastsection={}
+   f.each_line {|line|
+-     if lineno==1&&line[0]==0xEF&&line[1]==0xBB&&line[2]==0xBF
++     if lineno==1&&line.getbyte(0)==0xEF&&line.getbyte(1)==0xBB&&line.getbyte(2)==0xBF
+        line=line[3,line.length-3]
+      end
+      if !line[/^\#/] && !line[/^\s*$/]
+@@ -2329,7 +2333,7 @@
+   sectionname=nil
+   lastsection=[]
+   f.each_line {|line|
+-     if lineno==1&&line[0]==0xEF&&line[1]==0xBB&&line[2]==0xBF
++     if lineno==1&&line.getbyte(0)==0xEF&&line.getbyte(1)==0xBB&&line.getbyte(2)==0xBF
+        line=line[3,line.length-3]
+      end
+      if !line[/^\#/] && !line[/^\s*$/]
+diff -ruN a/scripts_src/171_Main_System.rb b/scripts_src/171_Main_System.rb
+--- a/scripts_src/171_Main_System.rb	2026-12-02 18:47:06
++++ b/scripts_src/171_Main_System.rb	2026-12-02 18:47:06
+@@ -934,7 +934,7 @@
+         sL = "A"
+         for i in 0...26
+           s = sL.clone
+-          s[0] += i
++          s.setbyte(0, s.getbyte(0) + i) # PORT: 1.8 s[0] was the byte
+           commands2.push(s)
+         end
+         msg = "Choose a Letter."
+@@ -1095,8 +1095,8 @@
+           while !hasGenerated do
+               temp=Kernel.pbMessageFreeText("Enter file name to export to.","",false,10)
+               temp=temp+".txt" if !temp.include?(".txt")
+-              if !File::exists?("Eggs/"+temp)
+-                File.open("Eggs/"+temp, 'w') do |f2|
++              if !File::exist?("Eggs/"+temp)
++                File.open("Eggs/"+temp, 'wb') do |f2| # PORT: write bytes as-is (no UTF-8 transcoding, as in 1.8)
+                 tstring = @wanted_data[0].to_s
+                 tstring = tstring + ","
+                 tstring = tstring + "\""+@wanted_data[7]+"\""
+diff -ruN a/scripts_src/179_ChallengeChampionship.rb b/scripts_src/179_ChallengeChampionship.rb
+--- a/scripts_src/179_ChallengeChampionship.rb	2026-12-02 18:47:06
++++ b/scripts_src/179_ChallengeChampionship.rb	2026-12-02 18:47:06
+@@ -2211,7 +2211,7 @@
+     bittrip=BitmapCache.load_bitmap("Graphics/Characters/Clothes_front"+append+"hat#{trainer.clothes[0]}") if trainer.clothes[0] != 0 && trainer.clothes[0] != 0
+     bitmap.blt(0,0,bittrip,Rect.new(0,0,bittrip.width,bittrip.height)) if trainer.clothes[0] != 0 && trainer.clothes[0] != 0
+     rescue
+-      Kernel.pbMessage("Error: "+$!)
++      Kernel.pbMessage("Error: "+$!.message) # PORT: 1.8 Exception had to_str
+     end
+     return image
+   end
+@@ -2251,19 +2251,19 @@
+     #  File.new "Graphics/Titles/reached1.txt","w" 
+      
+   
+-    return [0,56,151] if !File::exists?("Graphics/Titles/reached1.txt")
+-    return [1,45,251] if !File::exists?("Graphics/Titles/reached2.txt")
+-    return [2,16,643] if !File::exists?("Graphics/Titles/reached3.txt")
+-    return [3,56,492] if !File::exists?("Graphics/Titles/reached4.txt")
+-    return [4,55,384]  if !File::exists?("Graphics/Titles/reached5.txt")
+-    return [5,57,249] if !File::exists?("Graphics/Titles/reached6.txt")
+-    return [6,10,382] if !File::exists?("Graphics/Titles/reached7.txt")
+-    return [7,47,644] if !File::exists?("Graphics/Titles/reached8.txt")
+-    return [8,4,383] if !File::exists?("Graphics/Titles/reached9.txt")
+-    return [9,47,646] if !File::exists?("Graphics/Titles/reached10.txt")
+-    return [10,35,485] if !File::exists?("Graphics/Titles/reached11.txt")
+-    return [11,45,386] if !File::exists?("Graphics/Titles/reached12.txt")
+-    return [12,16,491] if !File::exists?("Graphics/Titles/reached13.txt")
++    return [0,56,151] if !File::exist?("Graphics/Titles/reached1.txt")
++    return [1,45,251] if !File::exist?("Graphics/Titles/reached2.txt")
++    return [2,16,643] if !File::exist?("Graphics/Titles/reached3.txt")
++    return [3,56,492] if !File::exist?("Graphics/Titles/reached4.txt")
++    return [4,55,384]  if !File::exist?("Graphics/Titles/reached5.txt")
++    return [5,57,249] if !File::exist?("Graphics/Titles/reached6.txt")
++    return [6,10,382] if !File::exist?("Graphics/Titles/reached7.txt")
++    return [7,47,644] if !File::exist?("Graphics/Titles/reached8.txt")
++    return [8,4,383] if !File::exist?("Graphics/Titles/reached9.txt")
++    return [9,47,646] if !File::exist?("Graphics/Titles/reached10.txt")
++    return [10,35,485] if !File::exist?("Graphics/Titles/reached11.txt")
++    return [11,45,386] if !File::exist?("Graphics/Titles/reached12.txt")
++    return [12,16,491] if !File::exist?("Graphics/Titles/reached13.txt")
+     return [13,45,487]
+   end
+   
+@@ -2871,7 +2871,7 @@
+ end
+ 
+ def createPokeponFile
+-  if File::exists?("Graphics/Tilesets/backup.txt")
++  if File::exist?("Graphics/Tilesets/backup.txt")
+     File.delete("Graphics/Tilesets/backup.txt")
+   end
+   
+@@ -2885,7 +2885,7 @@
+ end
+ 
+ def deletePokeponFile
+-  if File::exists?("Graphics/Tilesets/backup.txt")
++  if File::exist?("Graphics/Tilesets/backup.txt")
+       File.delete("Graphics/Tilesets/backup.txt")
+     end
+ end
+diff -ruN a/scripts_src/185_Socket.rb b/scripts_src/185_Socket.rb
+--- a/scripts_src/185_Socket.rb	2026-12-02 18:47:06
++++ b/scripts_src/185_Socket.rb	2026-12-02 18:47:06
+@@ -165,14 +165,14 @@
+     result = Winsock.recv(@descriptor, buffer, length, flags)
+     SocketError.check if result == -1
+     return '' if result == 0
+-    return buffer[0, result].unpack("c*").pack("c*") # gets rid of a bunch of \0
++    return buffer.byteslice(0, result).unpack("c*").pack("c*") # gets rid of a bunch of \0 (PORT: byte count)
+   end
+   #----------------------------------------------------------------------------
+   # Sends data to a host.
+   #----------------------------------------------------------------------------
+   def send(data, flags = 0)
+ #    Kernel.pbMessage("ah")
+-    result = Winsock.send(@descriptor, data, data.size, flags)
++    result = Winsock.send(@descriptor, data, data.bytesize, flags) # PORT: byte count
+ #    Kernel.pbMessage("ah2")
+     if result == -1
+       SocketError.check 
+diff -ruN a/scripts_src/186_Deuks_Region.rb b/scripts_src/186_Deuks_Region.rb
+--- a/scripts_src/186_Deuks_Region.rb	2026-12-02 18:47:06
++++ b/scripts_src/186_Deuks_Region.rb	2026-12-02 18:47:06
+@@ -18,7 +18,7 @@
+     z = getCountryCode.to_i
+       # Canada has country code 2 in windows registry, so need to set it to North America region
+       z=1 if (z==2)
+-    x = z.to_s.split('').map
++    x = z.to_s.split('').to_a # PORT: was .map with no block (an Array in RGSS's Ruby 1.8.1, an Enumerator now)
+       y = x[0]
+       m = y.to_i
+       # Europe has both continent codes 3 and 4, so need to merge those and properly handle everything above
+diff -ruN a/scripts_src/189_Connect_Register_Login_Deuks.rb b/scripts_src/189_Connect_Register_Login_Deuks.rb
+--- a/scripts_src/189_Connect_Register_Login_Deuks.rb	2026-12-02 18:47:06
++++ b/scripts_src/189_Connect_Register_Login_Deuks.rb	2026-12-02 18:47:06
+@@ -572,7 +572,7 @@
+     if !$Trainer.party[0] || $Trainer.party[0].egg? || $Trainer.party[0].hp < 1
+       Kernel.pbMessage("You need to be able to use the first Pokemon in your party.")
+       return tradeorbattle
+-      break
++      # PORT: removed unreachable `break` (Invalid break in Ruby 1.9+)
+     end
+ 
+     for i in 0..$Trainer.party.length - 1
+@@ -843,7 +843,7 @@
+       if !$Trainer.party[0] || $Trainer.party[0].egg? || $Trainer.party[0].hp < 1
+         Kernel.pbMessage("You need to be able to use the first Pokemon in your party.")
+         return tradeorbattle
+-        break
++        # PORT: removed unreachable `break` (Invalid break in Ruby 1.9+)
+       end
+ 
+       for i in 0..$Trainer.party.length - 1
+diff -ruN a/scripts_src/205_JSONTranslator.rb b/scripts_src/205_JSONTranslator.rb
+--- a/scripts_src/205_JSONTranslator.rb	2026-12-02 18:47:06
++++ b/scripts_src/205_JSONTranslator.rb	2026-12-02 18:47:06
+@@ -70,7 +70,7 @@
+       return self.encode_hash(obj)
+     elsif obj.is_a?(Array)
+       return self.encode_array(obj)
+-    elsif obj.is_a?(Fixnum) || obj.is_a?(Float) || obj.is_a?(Integer)
++    elsif obj.is_a?(Integer) || obj.is_a?(Float) || obj.is_a?(Integer)
+       return self.encode_integer(obj)
+     elsif obj.is_a?(String)
+       return self.encode_string(obj)
+@@ -91,7 +91,7 @@
+     s = "{"
+     a = o.instance_variables
+         for i in 0..(a.length - 1)
+-            v = a[i]
++            v = a[i].to_s # PORT: instance_variables returned Strings in 1.8
+             if v.nil?
+                 next
+             end
+diff -ruN a/scripts_src/210_HM7_NEW_CLASSES.rb b/scripts_src/210_HM7_NEW_CLASSES.rb
+--- a/scripts_src/210_HM7_NEW_CLASSES.rb	2026-12-02 18:47:06
++++ b/scripts_src/210_HM7_NEW_CLASSES.rb	2026-12-02 18:47:06
+@@ -976,7 +976,7 @@
+       RPG::Cache.tileset($game_map.tileset_name + "_Hmap"),
+       tilemap_hash, auto_tilesets)
+       for bitmap in autotiles_hmap
+-        unless bitmap.is_a?(Fixnum)
++        unless bitmap.is_a?(Integer)
+           bitmap.dispose
+         end
+       end
+diff -ruN a/scripts_src/213_HM7_Lite_mkxp-z_port.rb b/scripts_src/213_HM7_Lite_mkxp-z_port.rb
+--- a/scripts_src/213_HM7_Lite_mkxp-z_port.rb	1970-01-01 01:00:00
++++ b/scripts_src/213_HM7_Lite_mkxp-z_port.rb	2026-12-02 18:47:06
+@@ -0,0 +1,650 @@
++#==============================================================================
++# ** H-Mode7 Lite (PORT: mkxp-z)
++#------------------------------------------------------------------------------
++# MGC_Hmode7.dll (32-bit Windows) drew H-Mode7 maps - ground and characters -
++# pixel by pixel into a 640x480 bitmap. It can't load under mkxp-z, so this
++# script replaces its rendering with Sprites while keeping the H-Mode7
++# scripts' own camera and projection (210: HM7::Tilemap#refresh_alpha,
++# HM7::Surface#update_screen_coordinates), so characters stand where the
++# original put them and the camera commands/cutscenes (212) work unchanged:
++#
++#  * Ground: HM7::GroundTexture holds a window of the map's tiles around the
++#    camera. Each screen row shows the slice of it seen at that row's depth:
++#      - top-down (slant 0): up to 4 sprites, rotated and zoomed as a whole;
++#      - slanted, unrotated (or 180 deg): one strip sprite per row;
++#      - slanted and rotated: one sprite per row, rotated with the camera and
++#        clipped to its row by a 1-pixel-high Viewport.
++#  * Characters: one Sprite per HM7::Surface at its projected position/zoom.
++#
++# Not reproduced: heightmap terrain relief and its lighting, and the DLL's
++# filtering. The horizon fade colour is approximated with a per-row tone.
++#==============================================================================
++
++module HM7
++  # Surfaces used to bake event opacity into their bitmap via the DLL; the
++  # sprites below carry the opacity instead.
++  def self.apply_opacity(bitmap, opacity); end
++
++  #============================================================================
++  # ** HM7::GroundTexture
++  #----------------------------------------------------------------------------
++  # A TILES x TILES window of map tiles stored toroidally: tile (tx, ty) lives
++  # at slot (tx mod TILES, ty mod TILES), so moving the window only redraws the
++  # rows/columns that enter it. Tile coordinates outside the map wrap on
++  # looping maps ([X]/[Y]) and are left empty otherwise.
++  #============================================================================
++  class GroundTexture
++    TILES = 80
++    ANIMATION_BUDGET = 300 # animated-autotile tiles redrawn per frame
++
++    attr_reader :bitmap, :size, :wx0, :wy0
++
++    def initialize
++      @n = TILES
++      @size = @n << 5
++      @bitmap = Bitmap.new(@size, @size)
++      @data = $game_map.data
++      @w = $game_map.width
++      @h = $game_map.height
++      @loop_x = $game_system.hm7_loop_x
++      @loop_y = $game_system.hm7_loop_y
++      @tileset = RPG::Cache.tileset($game_map.tileset_name)
++      @autotiles = []
++      for i in 0..6
++        name = $game_map.autotile_names[i]
++        @autotiles[i] = (name && name != "") ? HM7::Autotile.new(i, name) : nil
++      end
++      @rect = Rect.new(0, 0, 32, 32)
++      @animated = {} # slot => [tx, ty] of window tiles using animated autotiles
++      @pending = []
++      @wx0 = nil
++      @wy0 = nil
++    end
++
++    def dispose
++      @bitmap.dispose
++      for autotile in @autotiles
++        autotile.graphics.each { |g| g.dispose } if autotile
++      end
++    end
++
++    # Pixel bounds of the window in map coordinates.
++    def x0_px; @wx0 << 5; end
++    def y0_px; @wy0 << 5; end
++
++    # Place the window's top-left tile at (x0, y0), drawing what's new.
++    def move_to(x0, y0)
++      if @wx0.nil? || (x0 - @wx0).abs >= @n || (y0 - @wy0).abs >= @n
++        @wx0 = x0
++        @wy0 = y0
++        @bitmap.clear
++        @animated.clear
++        for ty in @wy0...(@wy0 + @n)
++          for tx in @wx0...(@wx0 + @n)
++            draw_tile(tx, ty)
++          end
++        end
++        return
++      end
++      if x0 != @wx0
++        columns = (x0 > @wx0) ? ((@wx0 + @n)...(x0 + @n)) : (x0...@wx0)
++        @wx0 = x0
++        for tx in columns
++          for ty in @wy0...(@wy0 + @n)
++            draw_tile(tx, ty)
++          end
++        end
++      end
++      if y0 != @wy0
++        rows = (y0 > @wy0) ? ((@wy0 + @n)...(y0 + @n)) : (y0...@wy0)
++        @wy0 = y0
++        for ty in rows
++          for tx in @wx0...(@wx0 + @n)
++            draw_tile(tx, ty)
++          end
++        end
++      end
++    end
++
++    def draw_tile(tx, ty)
++      sx = tx % @n
++      sy = ty % @n
++      slot = sy * @n + sx
++      sx <<= 5
++      sy <<= 5
++      @bitmap.clear_rect(sx, sy, 32, 32)
++      @animated.delete(slot)
++      mx = tx
++      my = ty
++      if @loop_x
++        mx %= @w
++      elsif mx < 0 || mx >= @w
++        return
++      end
++      if @loop_y
++        my %= @h
++      elsif my < 0 || my >= @h
++        return
++      end
++      animated = false
++      for z in 0..2
++        id = @data[mx, my, z]
++        next if !id || id < 48
++        if id >= 384
++          id -= 384
++          @rect.set((id & 7) << 5, (id >> 3) << 5, 32, 32)
++          @bitmap.blt(sx, sy, @tileset, @rect)
++        else
++          autotile = @autotiles[id / 48 - 1]
++          next if !autotile
++          pattern = id % 48
++          @rect.set((pattern & 7) << 5, (pattern >> 3) << 5, 32, 32)
++          @bitmap.blt(sx, sy, autotile.get_current_graphics, @rect)
++          animated = true if autotile.animated
++        end
++      end
++      @animated[slot] = [tx, ty] if animated
++    end
++
++    # Advance animated autotiles; their tiles are redrawn over the next frames.
++    def animate
++      any = false
++      for autotile in @autotiles
++        next if !autotile || !autotile.animated
++        autotile.animate
++        any = true
++      end
++      @pending = @animated.values if any
++    end
++
++    def update_animation
++      budget = ANIMATION_BUDGET
++      while budget > 0 && (tile = @pending.pop)
++        tx, ty = tile
++        if tx >= @wx0 && tx < @wx0 + @n && ty >= @wy0 && ty < @wy0 + @n
++          draw_tile(tx, ty)
++        end
++        budget -= 1
++      end
++    end
++  end
++
++  #============================================================================
++  # ** HM7::Tilemap - rendering replaced (camera/projection code unchanged)
++  #============================================================================
++  class Tilemap
++    CENTER_X = 320 # H-Mode7 frames are 640x480 (cropped to the game screen)
++    HORIZON_TINT = 0.6
++
++    def initialize(viewport, spriteset)
++      @viewport = viewport
++      @spriteset = spriteset
++      @id = $game_map.map_id
++      @height = $game_map.height << 5
++      @width = $game_map.width << 5
++      @zoom = $game_system.hm7_zoom
++      $game_temp.zoom_sprites = @zoom.to_f / 100
++      $game_temp.zoom_map = (4096 * (1.0 / $game_temp.zoom_sprites)).to_i
++      self.theta = $game_system.hm7_theta
++      theta_rad = (Math::PI * theta) / 180
++      $game_temp.cos_theta = (2048 * Math.cos(theta_rad)).to_i
++      $game_temp.sin_theta = (2048 * Math.sin(theta_rad)).to_i
++      $game_temp.distance_h = 480
++      $game_temp.pivot = $game_system.hm7_pivot
++      # The DLL's reduced-resolution modes ([R2]/[R3]) only shrank its render
++      # buffer; sprites always draw at full resolution.
++      $game_temp.pivot_map = $game_temp.pivot
++      $game_temp.distance_p = 0
++      @coeff_resolution = 1
++      @render = Rect.new(0, 0, 640, 480) # bounds used by HM7::Surface
++      self.sprite = Sprite.new(@viewport) # unused, kept for compatibility
++      sprite.visible = false
++      @screen_w = [Graphics.width, 640].min
++      @screen_h = [Graphics.height, 480].min
++      @ground = HM7::GroundTexture.new
++      @plane_sprites = []
++      @row_sprites = []
++      @row_viewports = []
++      @row_rsprites = []
++      @char_sprites = {}
++      self.alpha = $game_system.hm7_alpha
++      refresh_alpha
++      @surfaces = []
++      for i in $game_map.events.keys.sort
++        @surfaces.push(HM7::Surface.new($game_map.events[i], self))
++      end
++      @surfaces.push(HM7::Surface.new($game_player, self))
++      @render_surfaces = []
++      self.need_update_surfaces = true
++      update_surfaces
++    end
++
++    #--------------------------------------------------------------------------
++    # * Camera parameters (same maths as 210, minus the DLL calls)
++    #--------------------------------------------------------------------------
++    def refresh_alpha
++      alpha_rad = (Math::PI * alpha) / 180
++      $game_temp.cos_alpha = (2048 * Math.cos(alpha_rad)).to_i
++      $game_temp.sin_alpha = (2048 * Math.sin(alpha_rad)).to_i
++      $game_system.hm7_alpha = alpha
++      $game_system.hm7_pivot = $game_temp.pivot
++      h0 = (- ($game_temp.distance_h) * $game_temp.pivot *
++      $game_temp.cos_alpha) / (($game_temp.distance_h << 11) +
++      $game_temp.pivot * $game_temp.sin_alpha) + $game_temp.pivot
++      z0 = ($game_temp.distance_h << 11).to_f /
++      (($game_temp.distance_h << 11) + $game_temp.pivot * $game_temp.sin_alpha)
++      $game_temp.slope_value = (1.0 - z0) / ($game_temp.pivot - h0)
++      $game_temp.slope_value_map = (131072 * $game_temp.slope_value).to_i
++      $game_temp.corrective_value = 1.0 - $game_temp.pivot * $game_temp.slope_value
++      $game_temp.corrective_value_map = (131072 * $game_temp.corrective_value / @coeff_resolution).to_i
++      last_line = - $game_temp.pivot_map - $game_system.hm7_horizon
++      $game_temp.hm7_height_limit = (($game_temp.distance_h - $game_temp.distance_p) *
++      last_line * $game_temp.cos_alpha) / (($game_temp.distance_h << 11) -
++      last_line * $game_temp.sin_alpha) + $game_temp.pivot_map
++      $game_temp.hm7_height_limit = [$game_temp.hm7_height_limit.to_i, 0].max
++      # (210 always switches the horizon fade to blue after a slant change)
++      $game_system.hm7_fading_color = Color.new(0, 0, 255, 1)
++      rebuild_projection
++    end
++
++    def refresh_theta
++      rebuild_projection
++    end
++
++    def set_fading(red, green, blue, flag)
++      $game_system.hm7_fading_color = Color.new(red, green, blue, flag)
++      @tones_dirty = true
++    end
++
++    # Screen zoom of things standing on screen row sy.
++    def zoom_at(sy)
++      s = $game_temp.slope_value * sy + $game_temp.corrective_value
++      [s, 0.05].max * $game_temp.zoom_sprites
++    end
++
++    #--------------------------------------------------------------------------
++    # * Inverse projection per screen row.
++    #   Row r shows the map points  B_r + (sx - CENTER_X) * U_r  (relative to
++    #   the display origin), the inverse of HM7::Surface's projection:
++    #     x_init = Z*(X-320), y_init = Z*(Y-pivot); rotate by theta;
++    #     sy = pivot + dh*y_int*cos(a) / (dh*2048 - y_int*sin(a));
++    #     sx = 320 + (slope*sy + corrective) * x_int
++    #--------------------------------------------------------------------------
++    def rebuild_projection
++      t = $game_temp
++      pivot = t.pivot.to_f
++      dh = t.distance_h.to_f
++      ca = t.cos_alpha.to_f
++      sa = t.sin_alpha.to_f
++      ct = t.cos_theta.to_f
++      st = t.sin_theta.to_f
++      norm = (ct * ct + st * st) / 2048.0
++      z = t.zoom_sprites.to_f
++      limit = t.hm7_height_limit.to_i
++      @rows = []
++      @bbox = nil
++      near = nil
++      for r in 0...@screen_h
++        d = r - pivot
++        den = dh * ca + d * sa
++        s = t.slope_value * r + t.corrective_value
++        next if r < limit || den <= 0 || s <= 0.001
++        y_int = d * dh * 2048.0 / den
++        cx = CENTER_X - st * y_int / norm / z
++        cy = pivot + ct * y_int / norm / z
++        ux = ct / norm / (s * z)
++        uy = st / norm / (s * z)
++        @rows[r] = [cx, cy, ux, uy, s * z]
++        near = [cx, cy]
++        for dx in [-CENTER_X, @screen_w - CENTER_X]
++          ex = cx + dx * ux
++          ey = cy + dx * uy
++          if @bbox
++            @bbox[0] = ex if ex < @bbox[0]
++            @bbox[1] = ey if ey < @bbox[1]
++            @bbox[2] = ex if ex > @bbox[2]
++            @bbox[3] = ey if ey > @bbox[3]
++          else
++            @bbox = [ex, ey, ex, ey]
++          end
++        end
++      end
++      @near = near
++      @flat = (alpha <= 0)
++      @rotated = (theta % 180 != 0)
++      @angle = theta % 360
++      @tones_dirty = true
++      @dirty = true
++    end
++
++    #--------------------------------------------------------------------------
++    # * Update (212 wraps #update and calls this through
++    #   update_hm7_test_tilemap)
++    #--------------------------------------------------------------------------
++    def hm7lite_update
++      if $game_system.hm7_animated &&
++         Graphics.frame_count % $game_system.hm7_anim_freq == 0
++        @ground.animate
++      end
++      @ground.update_animation
++      update_surfaces
++      update_ground
++      update_characters
++    end
++    if method_defined?(:update_hm7_test_tilemap)
++      alias_method :update_hm7_test_tilemap, :hm7lite_update
++    else
++      alias_method :update, :hm7lite_update
++    end
++
++    def update_autotiles; @ground.animate; end
++    def update_camera; end
++
++    #--------------------------------------------------------------------------
++    # * Ground
++    #--------------------------------------------------------------------------
++    def update_ground
++      dx = $game_map.display_x / 4.0
++      dy = $game_map.display_y / 4.0
++      if @dirty || dx != @last_dx || dy != @last_dy
++        @last_dx = dx
++        @last_dy = dy
++        @dirty = false
++        place_ground_window(dx, dy)
++        if !@rows.any?
++          hide_ground
++        elsif @flat
++          draw_plane(dx, dy)
++        elsif @rotated
++          draw_rows_rotated(dx, dy)
++        else
++          draw_rows(dx, dy)
++        end
++      end
++      update_row_tones if @tones_dirty
++      sync_row_viewports if @rotated && !@flat
++    end
++
++    # Keep the visible part of the map (and the area nearest the camera) in
++    # the ground texture's window.
++    def place_ground_window(dx, dy)
++      return if !@bbox
++      size = @ground.size
++      margin = 96
++      cx = dx + (@bbox[0] + @bbox[2]) / 2
++      cy = dy + (@bbox[1] + @bbox[3]) / 2
++      if @near
++        nx = dx + @near[0]
++        ny = dy + @near[1]
++        half = size / 2 - margin
++        cx = [[cx, nx - half].max, nx + half].min
++        cy = [[cy, ny - half].max, ny + half].min
++      end
++      @ground.move_to((cx / 32).floor - TILES_HALF, (cy / 32).floor - TILES_HALF)
++    end
++    TILES_HALF = HM7::GroundTexture::TILES / 2
++
++    # Split the map-pixel rectangle [x0,x1)x[y0,y1) (inside the window) at the
++    # texture's wrap seams: yields map_x, map_y, tex_x, tex_y, w, h.
++    def each_piece(x0, y0, x1, y1)
++      size = @ground.size
++      x = x0
++      while x < x1
++        tx = x % size
++        w = [x1 - x, size - tx].min
++        y = y0
++        while y < y1
++          ty = y % size
++          h = [y1 - y, size - ty].min
++          yield x, y, tx, ty, w, h
++          y += h
++        end
++        x += w
++      end
++    end
++
++    # Clip a map-pixel box to the texture window (integers); nil if empty.
++    def clip_to_window(x0, y0, x1, y1)
++      wx0 = @ground.x0_px
++      wy0 = @ground.y0_px
++      x0 = [x0.floor, wx0].max
++      y0 = [y0.floor, wy0].max
++      x1 = [x1.ceil, wx0 + @ground.size].min
++      y1 = [y1.ceil, wy0 + @ground.size].min
++      return nil if x1 <= x0 || y1 <= y0
++      return [x0, y0, x1, y1]
++    end
++
++    def ground_sprite(list, index, viewport)
++      spr = list[index]
++      if !spr
++        spr = Sprite.new(viewport)
++        spr.bitmap = @ground.bitmap
++        spr.z = -99999
++        list[index] = spr
++      end
++      spr.visible = true
++      return spr
++    end
++
++    def hide_list(list, from = 0)
++      for i in from...list.length
++        list[i].visible = false if list[i]
++      end
++    end
++
++    def hide_ground
++      hide_list(@plane_sprites)
++      @row_sprites.each { |l| hide_list(l) if l }
++      @row_rsprites.each { |l| hide_list(l) if l }
++    end
++
++    # Slant 0: the whole visible ground is one rotated/zoomed image.
++    def draw_plane(dx, dy)
++      @row_sprites.each { |l| hide_list(l) if l }
++      @row_rsprites.each { |l| hide_list(l) if l }
++      box = clip_to_window(dx + @bbox[0] - 2, dy + @bbox[1] - 2,
++                           dx + @bbox[2] + 2, dy + @bbox[3] + 2)
++      count = 0
++      if box
++        px = dx + CENTER_X
++        py = dy + $game_temp.pivot
++        each_piece(*box) do |mx, my, tx, ty, w, h|
++          spr = ground_sprite(@plane_sprites, count, @viewport)
++          spr.src_rect.set(tx, ty, w, h)
++          spr.ox = px - mx
++          spr.oy = py - my
++          spr.x = CENTER_X
++          spr.y = $game_temp.pivot
++          spr.zoom_x = $game_temp.zoom_sprites
++          spr.zoom_y = $game_temp.zoom_sprites
++          spr.angle = @angle
++          count += 1
++        end
++      end
++      hide_list(@plane_sprites, count)
++    end
++
++    # Slanted, camera at 0 or 180 degrees: one 1-texel strip per screen row.
++    def draw_rows(dx, dy)
++      hide_list(@plane_sprites)
++      @row_rsprites.each { |l| hide_list(l) if l }
++      flipped = (@angle == 180)
++      wx0 = @ground.x0_px
++      wy0 = @ground.y0_px
++      wx1 = wx0 + @ground.size
++      wy1 = wy0 + @ground.size
++      for r in 0...@screen_h
++        list = (@row_sprites[r] ||= [])
++        row = @rows[r]
++        count = 0
++        if row
++          cx, cy, ux, uy, k = row
++          bx = dx + cx
++          my = (dy + cy).floor
++          if my >= wy0 && my < wy1
++            ex0 = bx - CENTER_X * ux
++            ex1 = bx + (@screen_w - CENTER_X) * ux
++            ex0, ex1 = ex1, ex0 if ex0 > ex1
++            x0 = [ex0.floor, wx0].max
++            x1 = [ex1.ceil + 1, wx1].min
++            if x1 > x0
++              each_piece(x0, my, x1, my + 1) do |mx, _my, tx, ty, w, h|
++                spr = ground_sprite(list, count, @viewport)
++                spr.src_rect.set(tx, ty, w, 1)
++                spr.ox = bx - mx
++                spr.oy = flipped ? 1 : 0
++                spr.x = CENTER_X
++                spr.y = r
++                spr.zoom_x = k
++                spr.zoom_y = 1
++                spr.angle = @angle
++                count += 1
++              end
++            end
++          end
++        end
++        hide_list(list, count)
++      end
++    end
++
++    # Slanted and rotated: each row samples a diagonal line of the texture.
++    # Its sprite is rotated with the camera and clipped by a 1-pixel Viewport.
++    def draw_rows_rotated(dx, dy)
++      hide_list(@plane_sprites)
++      @row_sprites.each { |l| hide_list(l) if l }
++      for r in 0...@screen_h
++        vp = (@row_viewports[r] ||= create_row_viewport(r))
++        list = (@row_rsprites[r] ||= [])
++        row = @rows[r]
++        count = 0
++        if row
++          cx, cy, ux, uy, k = row
++          bx = dx + cx
++          by = dy + cy
++          ex0 = bx - CENTER_X * ux
++          ey0 = by - CENTER_X * uy
++          ex1 = bx + (@screen_w - CENTER_X) * ux
++          ey1 = by + (@screen_w - CENTER_X) * uy
++          box = clip_to_window([ex0, ex1].min - 2, [ey0, ey1].min - 2,
++                               [ex0, ex1].max + 2, [ey0, ey1].max + 2)
++          if box
++            each_piece(*box) do |mx, my, tx, ty, w, h|
++              spr = ground_sprite(list, count, vp)
++              spr.src_rect.set(tx, ty, w, h)
++              spr.ox = bx - mx
++              spr.oy = by - my
++              spr.x = CENTER_X
++              spr.y = 0
++              spr.zoom_x = k
++              spr.zoom_y = k
++              spr.angle = @angle
++              count += 1
++            end
++          end
++        end
++        hide_list(list, count)
++      end
++    end
++
++    def create_row_viewport(r)
++      vp = Viewport.new(0, r, @screen_w, 1)
++      vp.z = @viewport.z - 1
++      @synced_tone = nil
++      return vp
++    end
++
++    # Rotated rows live in their own viewports: give them the map viewport's
++    # screen tone (day/night) and shake.
++    def sync_row_viewports
++      tone = @viewport.tone
++      key = [tone.red, tone.green, tone.blue, tone.gray, @viewport.ox, @viewport.visible]
++      return if key == @synced_tone
++      @synced_tone = key
++      for vp in @row_viewports
++        next if !vp
++        vp.tone = tone
++        vp.ox = @viewport.ox
++        vp.visible = @viewport.visible
++      end
++    end
++
++    # Horizon fade: rows tinted towards hm7_fading_color with distance
++    # (colour alpha 1 = add, 0 = subtract), strongest near the horizon.
++    def update_row_tones
++      @tones_dirty = false
++      c = $game_system.hm7_fading_color
++      sign = (c.alpha.to_i == 1) ? 1 : -1
++      ks = @rows.compact.map { |row| row[4] }
++      kmin = ks.min || 1.0
++      kmax = ks.max || 1.0
++      none = Tone.new(0, 0, 0)
++      for r in 0...@screen_h
++        row = @rows[r]
++        tone = none
++        if row && !@flat && kmax > kmin
++          f = (1.0 - (row[4] - kmin) / (kmax - kmin)) ** 3 * HORIZON_TINT
++          tone = Tone.new(sign * c.red * f, sign * c.green * f, sign * c.blue * f)
++        end
++        [@row_sprites[r], @row_rsprites[r]].each do |list|
++          list.each { |spr| spr.tone = tone if spr } if list
++        end
++      end
++    end
++
++    #--------------------------------------------------------------------------
++    # * Characters
++    #--------------------------------------------------------------------------
++    def update_characters
++      for surface in @surfaces
++        spr = (@char_sprites[surface] ||= Sprite.new(@viewport))
++        bitmap = surface.bitmap
++        if surface.displayed && surface.visible && bitmap && !bitmap.disposed?
++          zoom = zoom_at(surface.screen_y)
++          spr.bitmap = bitmap if spr.bitmap != bitmap
++          spr.ox = bitmap.width / 2
++          spr.oy = bitmap.height
++          spr.x = surface.screen_x
++          spr.y = surface.screen_y - (((surface.altitude || 0) / 8.0) * zoom).to_i
++          spr.zoom_x = zoom
++          spr.zoom_y = zoom
++          spr.z = surface.screen_y
++          spr.opacity = surface.opacity
++          spr.blend_type = surface.blend_type
++          spr.visible = true
++        else
++          spr.visible = false
++        end
++      end
++    end
++
++    #--------------------------------------------------------------------------
++    # * Dispose
++    #--------------------------------------------------------------------------
++    def dispose
++      @plane_sprites.each { |s| s.dispose if s }
++      @row_sprites.each { |l| l.each { |s| s.dispose if s } if l }
++      @row_rsprites.each { |l| l.each { |s| s.dispose if s } if l }
++      @row_viewports.each { |vp| vp.dispose if vp }
++      @char_sprites.each_value { |s| s.dispose }
++      for surface in @surfaces
++        surface.dispose
++      end
++      @ground.dispose
++      sprite.dispose
++    end
++  end
++
++  #============================================================================
++  # ** HM7::Surface - no terrain heightmap; zoom from the projection
++  #============================================================================
++  class Surface
++    def update_altitude
++      self.altitude = character.get_altitude
++    end
++
++    def get_zoom
++      @tilemap.zoom_at(screen_y)
++    end
++  end
++end
+diff -ruN a/scripts_src/214_Main.rb b/scripts_src/214_Main.rb
+--- a/scripts_src/214_Main.rb	2026-12-02 18:47:06
++++ b/scripts_src/214_Main.rb	2026-12-02 18:47:06
+@@ -1,11 +1,11 @@
+ def pbCallTitle #:nodoc:
+ #  Kernel.pbMessage("2")
+   if $DEBUG
+- #   if File::exists?("Game.rgssad") && !File::exists?("Data/
++ #   if File::exist?("Game.rgssad") && !File::exist?("Data/
+  #   else
+       
+  #   end
+-  #  if File::exists?("Data/Scripts.rxdata")
++  #  if File::exist?("Data/Scripts.rxdata")
+   #    $game_variables[43121][321312] = true
+   #    end
+     
+diff -ruN a/scripts_src/_index.txt b/scripts_src/_index.txt
+--- a/scripts_src/_index.txt	2026-12-02 18:47:06
++++ b/scripts_src/_index.txt	2026-12-02 18:47:06
+@@ -212,5 +212,5 @@
+ 1574185	210_HM7_NEW_CLASSES.rb	"HM7 NEW CLASSES"
+ 40327767	211_Kristovski_s_Add-On.rb	"Kristovski's Add-On"
+ 77041244	212_DEMO_TEST_CAMERA_MOVES.rb	"DEMO : TEST CAMERA MOVES"
+-58103587	213_unnamed.rb	""
++58103587	213_HM7_Lite_mkxp-z_port.rb	"HM7 Lite (mkxp-z port)"
+ 76067044	214_Main.rb	"Main"

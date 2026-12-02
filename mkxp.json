@@ -1,0 +1,11 @@
+{
+  "rgssVersion": 1,
+  "pathCache": false,
+  "preloadScript": [
+    "scripts/preload/ruby_classic_wrap.rb",
+    "scripts/preload/mkxp_wrap.rb",
+    "scripts/preload/win32_wrap.rb",
+    "scripts/preload/insurgence_port.rb"
+  ],
+  "fontHeightReporting": 1
+}
